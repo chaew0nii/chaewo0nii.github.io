@@ -262,6 +262,21 @@
   .pub .th.none{height:0;aspect-ratio:auto;border:0;background:none;box-shadow:none!important;transform:none!important}
   @media (max-width:860px){.pub .th.none{display:none}}
   #topics[hidden],.legend[hidden]{display:none!important}
+  .th.fc img.fc-src,.th.fc img.fc-out{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .th.fc .fc-out{clip-path:inset(0 100% 0 0)}
+  .th.fc.wipe .fc-out{clip-path:inset(0 0 0 0);transition:clip-path 1.4s cubic-bezier(.6,0,.3,1)}
+  .th.fc .fc-dim{position:absolute;inset:0;background:rgba(10,10,14,.45);opacity:0;transition:opacity .5s}
+  .th.fc.freq .fc-dim{opacity:1}
+  .fc-row{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:5px;pointer-events:none}
+  .fc-row img{width:44px!important;height:44px!important;position:static!important;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.4);opacity:0;transform:scale(.85);transition:opacity .45s,transform .45s}
+  .fc-row b{color:#fff;font-size:13px;opacity:0;transition:opacity .45s}
+  .th.fc.s1 .fc-row img:nth-of-type(1),.th.fc.s2 .fc-row b:nth-of-type(1),.th.fc.s2 .fc-row img:nth-of-type(2),.th.fc.s3 .fc-row b:nth-of-type(2),.th.fc.s3 .fc-row img:nth-of-type(3){opacity:1;transform:none}
+  .th.fc.s2 .fc-wf{box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.4)}
+  .th.fc .fc-run{display:inline-flex;align-items:center;opacity:0;transition:opacity .4s;font-size:9.5px}
+  .th.fc.freq .fc-run{opacity:1}
+  .th.fc .fc-p{top:auto;bottom:6px}
+  .th.fc.out .fc-row,.th.fc.out .fc-dim{opacity:0!important}
+  .th.fc.swap img.fc-out{opacity:0;transition:opacity .4s}
 </style>
 </head>
 <body>
@@ -334,7 +349,14 @@
     </div>
   </div>
   <div class="pub rv" id="pub-P2" data-area="selected">
-    <div class="th none" aria-hidden="true"></div>
+    <div class="th fc" id="fc" aria-label="FCEdit example: cat to dog with frequency-wise endpoint correction">
+      <img class="fc-src" src="images/fc_src.jpg" alt="">
+      <img class="fc-out" src="images/fc_out.jpg" alt="">
+      <div class="fc-dim"></div>
+      <div class="fc-row"><img src="images/fc_spec.jpg" alt=""><b>&#8857;</b><img class="fc-wf" src="images/fc_w.jpg" alt=""><b>&#8594;</b><img src="images/fc_filt.jpg" alt=""></div>
+      <span class="ov-lab ov-l fc-run"><span>FCEdit · Frequency-wise correction</span><span class="bx-ld"><i></i><i></i><i></i></span></span>
+      <span class="ov-lab ov-c fc-p">cat &#8594; dog</span>
+    </div>
     <div>
       <h4>[P2] FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing <span class="badge preprint">Preprint</span></h4>
       <p class="authors">Soyun Lee, <u>Chaewon Park</u>, Sehwa Lee, Tae-Kyun Kim, Kibeom Hong</p>
@@ -472,6 +494,16 @@ const nl=[...document.querySelectorAll('nav a.l')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('section').forEach(s=>so.observe(s));
 
+
+/* FCEdit thumbnail js: source, frequency-wise endpoint correction (spectrum, Wiener filter, filtered), then the edited result */
+(()=>{const el=document.getElementById('fc');if(!el)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.classList.add('wipe');return}
+  const T=[];function run(){el.className='th fc';
+    [[700,'freq'],[900,'s1'],[1600,'s2'],[2300,'s3'],[4300,'out'],[4300,'wipe'],[7800,'swap']].forEach(([t,c])=>T.push(setTimeout(()=>el.classList.add(c),t)));
+    setTimeout(()=>el.classList.remove('freq'),4300);
+    setTimeout(run,8300)}
+  run();
+})();
 </script>
 </body>
 </html>
