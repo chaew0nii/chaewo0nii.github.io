@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaewon Park</title>
+<meta name="description" content="Chaewon Park. M.S. student at Sookmyung Women's University working on image and video generation with diffusion transformers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* 5 colors: bg / fg / muted / A (indigo) / B (orange) */
+  :root{--bg:#ffffff;--fg:#121217;--muted:#6e6e7a;--a:#4f46e5;--b:#f97316;
+        --line:rgba(18,18,23,.09);--card:#ffffff;--soft:rgba(18,18,23,.035)}
+  [data-theme="dark"]{--bg:#0c0c10;--fg:#ececf1;--muted:#8d8d9a;--a:#8b83ff;--b:#ff9a4d;
+        --line:rgba(255,255,255,.08);--card:#131318;--soft:rgba(255,255,255,.04)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.65;
+       -webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:"JetBrains Mono",monospace;font-size:12px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;height:56px;gap:22px}
+  nav .brand{font-weight:600;margin-right:auto}
+  nav a.l{color:var(--muted);font-size:13.5px;transition:color .2s}
+  nav a.l:hover,nav a.l.on{color:var(--fg)}
+  #theme{border:1px solid var(--line);background:none;color:var(--muted);width:30px;height:30px;border-radius:8px;cursor:pointer}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr 220px;gap:56px;align-items:center;padding:84px 0 64px}
+  h1{font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:1.1}
+  h1 small{font-size:18px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:10px}
+  .aff{margin-top:10px;color:var(--muted)}
+  .aff b{color:var(--fg);font-weight:500}
+  .bio{margin-top:14px;max-width:660px}
+  .bio a{color:var(--a);border-bottom:1px solid color-mix(in srgb,var(--a) 30%,transparent)}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .btn{padding:7px 14px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:var(--card);transition:.2s}
+  .btn:hover{border-color:var(--fg)}
+  .photo{width:220px;aspect-ratio:3/4;border-radius:16px;background:var(--soft);border:1px solid var(--line);
+         display:flex;align-items:center;justify-content:center;color:var(--muted);overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+
+  /* sections */
+  section{padding:56px 0 8px}
+  .sh{display:flex;align-items:baseline;gap:12px;margin-bottom:24px}
+  h2{font-size:22px;font-weight:650;letter-spacing:-.02em}
+  .sh .mono{color:var(--muted)}
+
+  /* research demos */
+  .demo{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:16px;
+        background:var(--card);overflow:hidden;margin-bottom:18px}
+  .demo .txt{padding:26px;display:flex;flex-direction:column}
+  .demo .kicker{color:var(--muted);margin-bottom:8px}
+  .demo h3{font-size:18px;font-weight:650;letter-spacing:-.015em;line-height:1.3;margin-bottom:10px}
+  .demo p{font-size:14px;color:var(--muted)}
+  .demo p b{color:var(--fg);font-weight:500}
+  .demo .foot{margin-top:auto;padding-top:18px;display:flex;gap:6px;flex-wrap:wrap}
+  .demo .foot a{font-size:12.5px;padding:4px 10px;border:1px solid var(--line);border-radius:7px}
+  .demo .foot a:hover{border-color:var(--a);color:var(--a)}
+  .stage{position:relative;padding:18px;background:var(--soft)}
+  .stage canvas{display:block;width:100%;border-radius:10px}
+  .mode{position:absolute;top:28px;left:28px;display:flex;gap:4px;padding:3px;border-radius:9px;
+        background:var(--card);border:1px solid var(--line)}
+  .mode span{padding:3px 10px;border-radius:6px;font-size:12px;color:var(--muted);transition:.3s}
+  .mode span.on{background:var(--fg);color:var(--bg)}
+  .cap{margin-top:10px;font-size:12.5px;color:var(--muted);min-height:20px}
+
+  .stage .fig{display:none;width:100%;border-radius:10px;background:var(--card)}
+  .stage.has-fig .fig{display:block}
+  .stage.has-fig canvas,.stage.has-fig .mode,.stage.has-fig .cap{display:none}
+  .pub .th{width:200px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--soft);border:1px solid var(--line);position:relative}
+  .pub .th img,.pub .th video{width:100%;height:100%;object-fit:cover;display:block}
+  .pub .th.soon{background:#000;border:0;display:flex;align-items:center;justify-content:center;color:#fff;
+       font-size:17px;letter-spacing:.16em;line-height:1.35;text-align:center;font-weight:500}
+  /* BindEdit thumbnail: source + mask + prompt, then result wipes in from left to right */
+  .be img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+  .be-mask{opacity:0;animation:beMask 7s infinite}
+  .be-out{clip-path:inset(0 100% 0 0);animation:beOut 7s infinite}
+  .be-line{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4);left:0;opacity:0;animation:beLine 7s infinite}
+  .be-prompt{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:10.5px;line-height:1.3;color:#fff;text-align:center;
+       background:linear-gradient(transparent,rgba(0,0,0,.75));animation:bePrompt 7s infinite}
+  .be-prompt b{font-weight:600}
+  .be-lab{position:absolute;top:6px;padding:1px 6px;border-radius:5px;font-size:9.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.55)}
+  .be-l1{left:6px;animation:beL1 7s infinite}.be-l2{right:6px;opacity:0;animation:beL2 7s infinite}
+  @keyframes beMask{0%,8%{opacity:0}18%,72%{opacity:.55}78%,100%{opacity:0}}
+  @keyframes beOut{0%,40%{clip-path:inset(0 100% 0 0)}70%,92%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+  @keyframes beLine{0%,39%{left:0;opacity:0}41%{opacity:1}70%{left:calc(100% - 2px);opacity:1}72%,100%{opacity:0;left:calc(100% - 2px)}}
+  @keyframes bePrompt{0%,8%{opacity:0}16%,72%{opacity:1}80%,100%{opacity:0}}
+  @keyframes beL1{0%,66%{opacity:1}72%,96%{opacity:0}100%{opacity:1}}
+  @keyframes beL2{0%,62%{opacity:0}70%,92%{opacity:1}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.be *{animation:none!important}.be-out{clip-path:none}}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+  .chip{padding:4px 11px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+
+  /* news */
+  .news{list-style:none}
+  .news li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .news .mono{color:var(--muted);padding-top:3px}
+  .tag{font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:5px;margin-right:6px}
+  .tag.accepted{background:color-mix(in srgb,var(--b) 15%,transparent);color:var(--b)}
+  .tag.preprint{background:color-mix(in srgb,var(--a) 12%,transparent);color:var(--a)}
+
+  /* publications */
+  .pub{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+  .teaser{aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--soft);border:1px solid var(--line);position:relative}
+  .teaser video,.teaser img{width:100%;height:100%;object-fit:cover;display:block}
+  .teaser .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  .venue{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+  .venue .v{font-size:12px;font-weight:600;color:var(--a)}
+  .venue .s{font-size:12px;color:var(--muted)}
+  .pub h4{font-size:16.5px;font-weight:600;line-height:1.4}
+  .pub .st{font-size:14px;margin-top:4px}
+  .authors{font-size:13.5px;color:var(--muted);margin-top:3px}
+  .authors u{text-decoration:none;color:var(--fg);font-weight:600}
+  .pl{display:flex;gap:12px;margin-top:8px;font-size:13px}
+  .pl a{color:var(--a)}
+
+  /* timeline */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .row{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .row .mono{color:var(--muted);padding-top:3px}
+  .row p{color:var(--muted);font-size:13.5px}
+
+  .ta{list-style:none;margin-top:6px}
+  .ta li{display:grid;grid-template-columns:96px 1fr;column-gap:10px;font-size:13.5px;color:var(--muted);padding:3px 0}
+  .ta .mono{color:var(--fg);padding-top:2px}
+  .naver{color:#03c75a;font-weight:600}
+  .sub{font-size:15px;font-weight:600;color:var(--muted);margin:26px 0 4px}
+  .badge{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 8px;border-radius:5px;font-size:11px;font-weight:600;white-space:nowrap}
+  .badge.preprint{background:color-mix(in srgb,var(--a) 12%,transparent);color:var(--a)}
+  .badge.accepted{background:color-mix(in srgb,var(--b) 15%,transparent);color:var(--b)}
+  .badge.review{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+  /* topic filter with mini blocks */
+  .topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .topic{display:inline-flex;align-items:center;gap:10px;padding:8px 12px 8px 14px;border-radius:999px;border:1px solid var(--line);
+         background:var(--card);color:var(--muted);font:inherit;font-size:13px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+  .topic:hover{color:var(--fg);border-color:color-mix(in srgb,var(--fg) 30%,transparent)}
+  .topic.on{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+  .sqs{display:inline-flex;gap:3px}
+  .sq{display:inline-block;width:9px;height:9px;border-radius:2.5px;position:relative;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .topics.in .sq,.legend .sq{transform:scale(1)}
+  .sq.acc-j{background:var(--b)}
+  .sq.acc-p{background:var(--a)}
+  .sq.acc-r{background:color-mix(in srgb,var(--muted) 45%,transparent)}
+  .topic.on .sq.acc-r{background:color-mix(in srgb,var(--bg) 45%,transparent)}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin:2px 0 4px;color:var(--muted);font-size:11.5px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .pub{transition:opacity .35s}
+  .pub.fade{opacity:0}
+  .pub.hide,.sub.hide{display:none}
+  .pub.flash{animation:flash 1.2s}
+  @keyframes flash{0%,40%{background:color-mix(in srgb,var(--a) 8%,transparent)}100%{background:transparent}}
+  
+  /* DADoc thumbnail css: degraded input, marked region, restored result slides in */
+  .pub .th.dd{background:#2a2a30}
+  .dd-doc{position:absolute;top:8px;bottom:8px;left:50%;transform:translateX(-50%);aspect-ratio:453/672;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:1}
+  .pub .th.dd .dd-doc img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transition:opacity .45s}
+  .dd-bg{position:absolute;inset:-20px;width:calc(100% + 40px)!important;height:calc(100% + 40px)!important;object-fit:cover;filter:blur(14px) brightness(.85) saturate(1.1);transition:opacity .45s}
+  .dd.swap .dd-bg{opacity:0}
+  .dd .ov-lab{z-index:2}
+  .dd-out{clip-path:inset(0 100% 0 0)}
+  .dd.wipe .dd-out{clip-path:inset(0 0 0 0);transition:clip-path 1.4s cubic-bezier(.6,0,.3,1)}
+  .dd-line{position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;box-shadow:0 0 5px rgba(0,0,0,.35);opacity:0}
+  .dd.wipe .dd-line{left:calc(100% - 2px);opacity:1;transition:left 1.4s cubic-bezier(.6,0,.3,1),opacity .2s}
+  .dd.done .dd-line{opacity:0;transition:opacity .3s}
+  .dd-box{position:absolute;border:1.5px dashed var(--b);border-radius:2px;background:color-mix(in srgb,var(--b) 10%,transparent);opacity:0;transition:opacity .4s}
+  .dd.mark .dd-box{opacity:1}
+  .dd.done .dd-box{opacity:0}
+  .dd-type-old{font-size:10px;font-weight:600;color:#fff;background:rgba(0,0,0,.6);padding:1px 7px;border-radius:5px;transition:opacity .45s}
+  .dd.swap .dd-doc img{opacity:0}
+  .dd .ov-lab.dd-bot{top:auto;bottom:6px}
+  .dd .dd-run{display:inline-flex;align-items:center;opacity:0}.dd.wipe .dd-run{opacity:1}.dd.done .dd-run{opacity:0}.dd.swap .ov-lab{opacity:0}
+  .dd-box{border-width:1px!important;background:color-mix(in srgb,var(--b) 6%,transparent)!important}
+  /* thumbnails with caption below (labels kept off the image) */
+  .thumb{width:200px}
+  .tcap{margin-top:7px;font-size:11.5px;line-height:1.4;color:var(--muted);min-height:30px}
+  .tphase{display:block;font-weight:600;font-size:11px;transition:opacity .4s}
+  .tphase span{transition:color .3s}
+  .thumb.p1 .ph1,.thumb.p2 .ph2{color:var(--fg)}
+  .tcap .dd-type{color:var(--fg)}
+  .tprompt{display:block;color:var(--muted);transition:opacity .4s}
+  .tprompt b{font-weight:600}
+  .pub .th.bx{background:#000}
+  .bx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+  .bx-mask{opacity:0}
+  .bx .ov-l{display:inline-flex;align-items:center;gap:4px}.bx-ring{width:11px;height:11px}.bx .ov-l sub{font-size:.75em;vertical-align:-.25em;line-height:0}
+  .bx-ld{display:inline-flex;gap:2px;margin-left:3px}.bx-ld i{width:3px;height:3px;border-radius:50%;background:#fff;animation:bxld 1s ease-in-out infinite}.bx-ld i:nth-child(2){animation-delay:.15s}.bx-ld i:nth-child(3){animation-delay:.3s}
+  @keyframes bxld{0%,100%{transform:none;opacity:.4}40%{transform:translateY(-2px);opacity:1}}
+  .bx-att{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+  .bx.att .bx-att{opacity:1}.th.bx.att .bx-mask{opacity:0}
+  .bx.mark .bx-mask{opacity:.55}
+  .bx.done .bx-mask{opacity:0}
+  .bx.done .bx-att{opacity:0;transition:none}
+  .bx-out{clip-path:inset(0 100% 0 0)}
+  .bx.wipe .bx-out{clip-path:inset(0 0 0 0);transition:clip-path 1.4s cubic-bezier(.6,0,.3,1)}
+  .bx-line{position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4);opacity:0}
+  .bx.wipe .bx-line{left:calc(100% - 2px);opacity:1;transition:left 1.4s cubic-bezier(.6,0,.3,1),opacity .2s}
+  .bx.done .bx-line{opacity:0;transition:opacity .3s}
+  .bx.swap img,.thumb.swap .tprompt,.thumb.swap .dd-type{opacity:0}
+  /* labels on the thumbnail image */
+  .ov-lab{position:absolute;top:6px;padding:1px 7px;border-radius:5px;font-size:10px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);transition:opacity .35s;white-space:nowrap}
+  .ov-l{left:6px}.ov-r{right:6px;opacity:0}
+  .ov-c{left:50%;transform:translateX(-50%)}
+  .bx.wipe .ov-l{opacity:0}.bx.done .ov-r{opacity:1}
+  .ov-prompt{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:10.5px;line-height:1.3;color:#fff;text-align:center;
+       background:linear-gradient(transparent,rgba(0,0,0,.75));transition:opacity .4s}
+  .ov-prompt b{font-weight:600}
+  .bx.done .ov-prompt{opacity:0}
+  .bx.swap .ov-prompt,.bx.swap .ov-lab,.dd.swap .dd-type{opacity:0}
+  /* ---- motion & icons ---- */
+  #prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--a),var(--b));border-radius:0 2px 2px 0}
+  .btn{display:inline-flex;align-items:center;gap:7px;transition:border-color .2s,transform .2s}
+  .btn .ic{width:14px;height:14px;color:var(--muted);transition:color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:hover .ic{animation:hop .5s ease;color:var(--a)}
+  @keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-5px)}65%{transform:translateY(1px)}}
+  .wave{display:inline-block;font-size:.72em;transform-origin:70% 75%;animation:wave 2.2s ease-in-out .6s 2;cursor:default}
+  .wave:hover{animation:wave 1.2s ease-in-out}
+  @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
+  .hic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:10px;border-radius:9px;
+       background:color-mix(in srgb,var(--a) 10%,transparent);color:var(--a);font-size:14px;vertical-align:3px;transform:scale(.4) rotate(-20deg);opacity:0;
+       transition:transform .6s cubic-bezier(.3,1.7,.5,1),opacity .3s}
+  .in .hic,.in.sh .hic{transform:none;opacity:1}
+  h2:hover .hic .ic{animation:hop .5s ease}
+  .hic .ic{width:14px;height:14px}
+  .newdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--b);margin-left:7px;vertical-align:1px;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--b) 55%,transparent)}100%{box-shadow:0 0 0 8px transparent}}
+  .photo{transition:transform .4s cubic-bezier(.3,1.5,.5,1),box-shadow .4s}
+  .photo:hover{transform:rotate(-2deg) scale(1.03);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+  .pub .th{transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s}
+  .pub:hover .th{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.12)}
+  .th.soon{overflow:hidden}
+  .th.soon::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);
+       transform:translateX(-100%);animation:shine 3.2s ease-in-out infinite}
+  @keyframes shine{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+  .news li{transition:transform .2s}
+  .news li:hover{transform:translateX(4px)}
+  .badge{transition:transform .2s}
+  .pub:hover .badge{transform:scale(1.06)}
+  @media (prefers-reduced-motion:reduce){.wave,.newdot,.th.soon::after,.btn:hover .ic{animation:none!important}}
+  footer{padding:60px 0 44px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between}
+
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr}.photo{width:140px}
+    .demo{grid-template-columns:1fr}.demo .txt{border-right:0;border-bottom:1px solid var(--line)}
+    .pub{grid-template-columns:1fr}.two{grid-template-columns:1fr}
+    nav a.l{display:none}
+  }
+  .pub .th.none{height:0;aspect-ratio:auto;border:0;background:none;box-shadow:none!important;transform:none!important}
+  @media (max-width:860px){.pub .th.none{display:none}}
+  #topics[hidden],.legend[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+<nav><div class="wrap">
+  <a class="brand" href="#">Chaewon Park</a>
+  <a class="l" href="#news">News</a>
+  <a class="l" href="#pubs">Publications</a>
+  <a class="l" href="#exp">Experience</a>
+  <button id="theme" title="Theme">◐</button>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div>
+    <h1>Chaewon Park <span class="wave" aria-hidden="true">👋</span></h1>
+    <p class="bio">
+      I am an M.S. student at <a href="https://sites.google.com/sookmyung.ac.kr/aiv-lab-smwu" target="_blank" rel="noopener">AIVLab</a>, Sookmyung Women's University, advised by Prof. <a href="https://scholar.google.com/citations?user=-imqSqoAAAAJ" target="_blank" rel="noopener">Kibeom Hong</a>.
+      My research focuses on controlling diffusion models in scenes with multiple objects, such as multi-object image editing and concurrent multi-action video generation.
+      I am also interested in Vision-Language-Action models for robot manipulation.
+    </p>
+    <div class="links">
+      <a class="btn" href="mailto:sea9392@gmail.com"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>Email</a>
+      <a class="btn" href="#"><svg class="ic" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM112 256H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg>CV</a>
+      <a class="btn" href="https://www.linkedin.com/in/chaewon-park-86a899229" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+  <div class="photo"><img src="images/profile.jpg" alt="Chaewon Park"></div>
+</header>
+
+<!-- ================= NEWS ================= -->
+<section id="news">
+  <div class="sh rv"><h2><span class="hic"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M480 32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9L381.7 53c-48 48-113.1 75-181 75H192 160 64c-35.3 0-64 28.7-64 64v96c0 35.3 28.7 64 64 64l0 128c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32V352l8.7 0c67.9 0 133 27 181 75l43.6 43.6c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6V300.4c18.6-8.8 32-32.5 32-60.4s-13.4-51.6-32-60.4V32zm-64 76.7V240 371.3C357.2 317.8 280.5 288 200.7 288H192V192h8.7c79.8 0 156.5-29.8 215.3-83.3z"/></svg></span>News</h2></div>
+  <ul class="news rv">
+    <li class="latest"><span class="mono">2026.11<i class="newdot"></i></span><span>Joined <b class="naver">NAVER Cloud</b> (HyperCLOVA X) as a research intern.</span></li>
+    <li><span class="mono">2026.10</span><span><span class="tag accepted">Accepted</span>DADoc is accepted to Engineering Applications of Artificial Intelligence (EAAI).</span></li>
+    <li><span class="mono">2026.06</span><span><span class="tag preprint">Preprint</span>BindEdit is released on <a href="https://arxiv.org/abs/2606.18906" style="color:var(--a)">arXiv</a>.</span></li>
+    <li><span class="mono">2025</span><span>Selected as an AI Seoul Tech graduate scholar (Seoul Scholarship Foundation).</span></li>
+  </ul>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section id="pubs">
+  <div class="sh rv"><h2><span class="hic"><svg class="ic" viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8V454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5V83.8c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11V456c0 11.4 11.7 19.3 22.4 15.5z"/></svg></span>Publications</h2><span class="mono" hidden>* equal contribution</span></div>
+
+  <div class="topics rv" id="topics" role="tablist" hidden>
+    <button class="topic on" data-area="all"><span class="tn">All</span><span class="sqs"><i class="sq acc-p"></i><i class="sq acc-r"></i><i class="sq acc-r"></i><i class="sq acc-r"></i><i class="sq acc-r"></i><i class="sq acc-r"></i><i class="sq acc-j"></i></span></button>
+    <button class="topic" data-area="selected"><span class="tn">Selected</span><span class="sqs"><i class="sq acc-p"></i><i class="sq acc-r"></i><i class="sq acc-r"></i></span></button>
+  </div>
+  <div class="legend mono rv" hidden><span><i class="sq acc-j"></i>Published</span><span><i class="sq acc-p"></i>Preprint</span><span><i class="sq acc-r"></i>Under Review</span></div>
+  <h3 class="sub rv">Preprints</h3>
+  <div class="pub rv" id="pub-P1" data-area="selected">
+    <div class="th bx" id="bx" aria-label="BindEdit examples: source image with edit masks, then the edited result">
+      <img class="bx-src" src="images/be/m4_src.jpg" alt="">
+      <img class="bx-mask" src="images/be/m4_maskp.png" alt=""><canvas class="bx-att"></canvas>
+      <img class="bx-out" src="images/be/m4_out.jpg" alt="">
+      <span class="bx-line"></span>
+      <span class="ov-lab ov-l">Source + Mask</span><span class="ov-lab ov-r" style="display:none"></span>
+      <span class="ov-prompt" id="bxp"></span>
+    </div>
+    <div>
+      <h4><a href="bindedit/index.html" style="color:inherit">[P1] BindEdit: Taming Attention Leakage for Precise Multi-Object Image Editing</a> <span class="badge preprint">Preprint</span></h4>
+      <p class="authors"><u>Chaewon Park</u>, Soyoon Lee, Naeun Lee, Minjung Shin, Seogkyu Jeon, Kibeom Hong</p>
+      <p class="st">arXiv preprint, 2026</p>
+      <div class="pl"><a href="https://arxiv.org/abs/2606.18906">arXiv</a><a href="bindedit/index.html">Project Page</a></div>
+    </div>
+  </div>
+  <h3 class="sub rv">Journal Papers</h3>
+  <div class="pub rv" id="pub-J1" data-area="other">
+    <div class="th dd" id="dd" aria-label="DADoc examples: degraded document inputs and restored results">
+      <img class="dd-bg" src="images/dd_appear_in.jpg" alt="">
+      <div class="dd-doc">
+        <img class="dd-in" src="images/dd_appear_in.jpg" alt="">
+        <img class="dd-out" src="images/dd_appear_out.jpg" alt="">
+        <span class="dd-box"></span>
+        <span class="dd-line"></span>
+      </div>
+      <span class="ov-lab ov-l dd-run"><span>DADoc · Restoring</span><span class="bx-ld"><i></i><i></i><i></i></span></span><span class="ov-lab ov-c dd-type dd-bot">Uneven illumination</span>
+    </div>
+    <div>
+      <h4>[J1] DADoc: Degradation-Agnostic Document Image Restoration via Coarse-and-Fine Learning <span class="badge accepted">EAAI</span></h4>
+      <p class="authors">Jaeyeon Kang, <u>Chaewon Park</u>, Naeun Lee, Hyunsoo Cho, Kibeom Hong</p>
+      <p class="st">Engineering Applications of Artificial Intelligence (EAAI), vol. 186, 2026</p>
+      <div class="pl"><a href="https://doi.org/10.1016/j.engappai.2026.116567">Paper</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE / EDUCATION ================= -->
+<section id="exp">
+  <div class="two">
+    <div class="rv">
+      <div class="sh"><h2><span class="hic"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M184 48H328c4.4 0 8 3.6 8 8V96H176V56c0-4.4 3.6-8 8-8zm-56 8V96H64C28.7 96 0 124.7 0 160v96H192 320 512V160c0-35.3-28.7-64-64-64H384V56c0-30.9-25.1-56-56-56H184c-30.9 0-56 25.1-56 56zM512 288H320v32c0 17.7-14.3 32-32 32H224c-17.7 0-32-14.3-32-32V288H0V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V288z"/></svg></span>Experience</h2></div>
+      <div class="row"><span class="mono">2026.11 – present</span><div><b class="naver">NAVER Cloud</b><p>Research Intern, HyperCLOVA X, Multimodal Generation Team</p></div></div>
+      <div class="row"><span class="mono">2025.03 – present</span><div><b>Teaching Assistant</b><p>School of Software, Sookmyung Women's University</p>
+        <ul class="ta">
+          <li><span class="mono">2026 Fall</span><span>Computer Graphics, Introduction to Deep Learning</span></li>
+          <li><span class="mono">2026 Spring</span><span>Comprehensive Data Analysis (Capstone Design), Data Structures</span></li>
+          <li><span class="mono">2025 Fall</span><span>Computer Graphics</span></li>
+          <li><span class="mono">2025 Spring</span><span>Data Structures, Generative AI</span></li>
+        </ul></div></div>
+    </div>
+    <div class="rv">
+      <div class="sh"><h2><span class="hic"><svg class="ic" viewBox="0 0 640 512" aria-hidden="true"><path fill="currentColor" d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9v28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5V291.9c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></svg></span>Education</h2></div>
+      <div class="row"><span class="mono">2025.03 – present</span><div><b>M.S. in Computer Science</b><p>Sookmyung Women's University. AIVLab, advisor Prof. Kibeom Hong.</p></div></div>
+      <div class="row"><span class="mono">2018.03 – 2025.02</span><div><b>B.S. in Computer Science</b><p>Sookmyung Women's University.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer><span>© 2026 Chaewon Park</span><span class="mono">Last updated 2026.11</span></footer>
+</main>
+
+<script>
+const R=document.documentElement;
+try{const t=localStorage.getItem('theme');if(t)R.dataset.theme=t}catch(e){}
+document.getElementById('theme').onclick=()=>{R.dataset.theme=R.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',R.dataset.theme)}catch(e){}};
+const C=v=>getComputedStyle(R).getPropertyValue(v).trim();
+const rgba=(hex,a)=>{const h=hex.replace('#','');return`rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${a})`};
+
+/* topic filter: mini blocks pop in, click a topic to show only its papers */
+(()=>{const box=document.getElementById('topics');if(!box)return;
+  const pubs=[...document.querySelectorAll('.pub[data-area]')],subs=[...document.querySelectorAll('#pubs .sub')];
+  let k=0;box.querySelectorAll('.sq').forEach(q=>q.style.transitionDelay=(k++*45)+'ms');
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){box.classList.add('in');o.disconnect()}}),{threshold:.3}).observe(box);
+  function filt(a){pubs.forEach(p=>p.classList.toggle('hide',a!=='all'&&p.dataset.area!==a));
+    subs.forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&!n.classList.contains('sub')){if(n.classList.contains('pub')&&!n.classList.contains('hide'))any=true;n=n.nextElementSibling}h.classList.toggle('hide',!any)});}
+  filt(box.querySelector('.topic.on').dataset.area);
+  box.querySelectorAll('.topic').forEach(t=>t.onclick=()=>{
+    box.querySelectorAll('.topic').forEach(x=>x.classList.toggle('on',x===t));
+    const a=t.dataset.area;
+    pubs.forEach(p=>p.classList.add('fade'));
+    setTimeout(()=>{
+      filt(a);
+      requestAnimationFrame(()=>pubs.forEach(p=>p.classList.remove('fade')));
+    },200);
+  });
+})();
+/* DADoc thumbnail js: mark the degraded region, slide in the restored result, then move to the next degradation */
+(()=>{const el=document.getElementById('dd');if(!el)return;
+  const C=[{k:'appear',l:'Uneven illumination',b:[0,.64,.64,.36]},{k:'shadow',l:'Shadow',b:[0,0,.62,.32]},{k:'blur',l:'Blur',b:[.02,.38,.96,.6]},
+           {k:'binar',l:'Stained page',b:[.03,.03,.94,.94]},{k:'multi',l:'Bleed + Fold + Noise',b:[0,.5,.42,.5]}];
+  C.forEach(c=>['in','out'].forEach(t=>{const i=new Image();i.src='images/dd_'+c.k+'_'+t+'.jpg'}));
+  const bg=el.querySelector('.dd-bg'),inI=el.querySelector('.dd-in'),outI=el.querySelector('.dd-out'),box=el.querySelector('.dd-box'),typ=el.querySelector('.dd-type');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0;
+  function set(n){const c=C[n];inI.src='images/dd_'+c.k+'_in.jpg';outI.src='images/dd_'+c.k+'_out.jpg';typ.textContent=c.l;
+    bg.src='images/dd_'+c.k+'_in.jpg';
+    Object.assign(box.style,{left:c.b[0]*100+'%',top:c.b[1]*100+'%',width:c.b[2]*100+'%',height:c.b[3]*100+'%'});}
+  function run(){el.className='th dd';set(i);if(reduce){el.classList.add('mark');return}
+    setTimeout(()=>el.classList.add('mark'),300);
+    setTimeout(()=>el.classList.add('wipe'),1500);
+    setTimeout(()=>el.classList.add('done'),2950);
+    setTimeout(()=>el.classList.add('swap'),4500);
+    setTimeout(()=>{i=(i+1)%C.length;run()},4950);}
+  run();
+})();
+/* BindEdit thumbnail js: source and masks, attention concentrating into each region, then the edited result slides in */
+(()=>{const el=document.getElementById('bx');if(!el)return;
+  const C=[["m4", "An <b style=\"color:#ff7a59\">orange</b>, a <b style=\"color:#ffbf3c\">green apple</b> and a <b style=\"color:#3cc49a\">lemon</b> with a <b style=\"color:#5aa6ff\">wooden bowl</b> on a dark court"], ["s6", "Vintage furniture including <b style=\"color:#ff7a59\">a white leather lounge chair</b>, <b style=\"color:#ffbf3c\">a brown sofa</b>, <b style=\"color:#3cc49a\">glass display cabinet</b>, <b style=\"color:#5aa6ff\">a golden statue</b>, <b style=\"color:#a084ff\">a clock</b> ..."], ["m1", "A <b style=\"color:#ff7a59\">crochet cat</b> and <b style=\"color:#ffbf3c\">a golden cup</b>"], ["s1", "<b style=\"color:#ff7a59\">Grapes</b>, a <b style=\"color:#ffbf3c\">blueberry</b>, a <b style=\"color:#3cc49a\">steel spoon</b>, a <b style=\"color:#5aa6ff\">checkered table cloth</b> and <b style=\"color:#a084ff\">plastic straws</b> on a wooden table"], ["m0", "An <b style=\"color:#ff7a59\">origami duck</b> and a <b style=\"color:#ffbf3c\">crochet duck</b> on wooden table"], ["s2", "An <b style=\"color:#ff7a59\">origami rabbit</b> wearing glasses lay on <b style=\"color:#ffbf3c\">a newspaper</b>"], ["m2", "A <b style=\"color:#ff7a59\">stone statue</b> holding a <b style=\"color:#ffbf3c\">golden pole</b> in the wild"]];
+  const COL={"m4": ["#ff7a59", "#ffbf3c", "#3cc49a", "#5aa6ff"], "s6": ["#ff7a59", "#ffbf3c", "#3cc49a", "#5aa6ff", "#a084ff"], "m1": ["#ff7a59", "#ffbf3c"], "s1": ["#ff7a59", "#ffbf3c", "#3cc49a", "#5aa6ff", "#a084ff"], "m0": ["#ff7a59", "#ffbf3c"], "s2": ["#ff7a59", "#ffbf3c"], "m2": ["#ff7a59", "#ffbf3c"]};
+  C.forEach(c=>['src.jpg','maskp.png','out.jpg'].forEach(t=>{const i=new Image();i.src='images/be/'+c[0]+'_'+t}));
+  const src=el.querySelector('.bx-src'),mk=el.querySelector('.bx-mask'),out=el.querySelector('.bx-out'),cv=el.querySelector('.bx-att'),pr=document.getElementById('bxp'),lab=el.querySelector('.ov-l');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,cache={};
+  const RING='<svg class="bx-ring" viewBox="0 0 16 16"><defs><linearGradient id="bxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset=".4" stop-color="#ff5fa2"/><stop offset=".7" stop-color="#a084ff"/><stop offset="1" stop-color="#5aa6ff"/></linearGradient></defs><circle cx="8" cy="8" r="6" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2.2"/><circle class="rc" cx="8" cy="8" r="6" fill="none" stroke="url(#bxg)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="37.7" stroke-dashoffset="37.7" transform="rotate(-90 8 8)"/></svg>';
+  const G=16,hex=x=>[1,3,5].map(k=>parseInt(x.slice(k,k+2),16));
+  function blur(a,w,h){const o=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let s=0,n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<w&&Y<h){s+=a[Y*w+X];n++}}o[y*w+x]=s/n}return o}
+  function prep(id,cb){if(cache[id])return cb(cache[id]);const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=G;c.height=G;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(im,0,0,G,G);let px;try{px=g.getImageData(0,0,G,G).data}catch(e){return}
+    const cl=COL[id].map(hex),own=cl.map(q=>{const m=new Float32Array(G*G);for(let k=0;k<G*G;k++)m[k]=(px[k*4+3]>100&&Math.abs(px[k*4]-q[0])+Math.abs(px[k*4+1]-q[1])+Math.abs(px[k*4+2]-q[2])<60)?1:0;return m});
+    let sd=7;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+    const init=own.map((m,k)=>{const ot=new Float32Array(G*G);own.forEach((o,j)=>{if(j!==k)for(let q=0;q<o.length;q++)ot[q]+=o[q]});const nz=blur(Float32Array.from({length:G*G},r),G,G),b=blur(ot,G,G);return m.map((v,q)=>Math.min(1,.5*v*(.4+.9*nz[q])+.95*b[q]*(.15+nz[q])+.15*nz[q]))});
+    cb(cache[id]={cl,init,tgt:own})};im.src='images/be/'+id+'_maskp.png'}
+  function paint(d,u){const W=cv.clientWidth,H=cv.clientHeight,dp=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(W*dp)){cv.width=Math.round(W*dp);cv.height=Math.round(H*dp)}
+    const x=cv.getContext('2d'),cw=cv.width/G,ch=cv.height/G;x.clearRect(0,0,cv.width,cv.height);x.fillStyle='rgba(10,10,14,.3)';x.fillRect(0,0,cv.width,cv.height);
+    for(let q=0;q<G*G;q++){let mx=0,am=0;d.cl.forEach((c,k)=>{const v=d.init[k][q]+(d.tgt[k][q]-d.init[k][q])*u;if(v>mx){mx=v;am=k}});if(mx<.06)continue;
+      const s=Math.sqrt(Math.min(1,mx))*.84,w=cw*s,h=ch*s,c=d.cl[am];x.fillStyle='rgba('+c[0]+','+c[1]+','+c[2]+','+(.3+.3*Math.min(1,mx))+')';x.fillRect((q%G)*cw+(cw-w)/2,((q/G)|0)*ch+(ch-h)/2,w,h)}}
+  function set(n){const c=C[n];src.src='images/be/'+c[0]+'_src.jpg';mk.src='images/be/'+c[0]+'_maskp.png';out.src='images/be/'+c[0]+'_out.jpg';pr.innerHTML=c[1];lab.style.opacity='';lab.textContent='Source + Mask'}
+  function run(){el.className='th bx';set(i);if(reduce){el.classList.add('mark');return}
+    const id=C[i][0];
+    setTimeout(()=>el.classList.add('mark'),300);
+    prep(id,d=>{paint(d,0);
+      setTimeout(()=>{el.classList.add('att');lab.style.opacity=0},1700);
+      setTimeout(()=>{lab.style.opacity='';lab.innerHTML=RING+'<span>BindEdit · Optimizing z<sub>t</sub></span><span class="bx-ld"><i></i><i></i><i></i></span>';const rc=lab.querySelector('.rc');const t0=performance.now(),D=2600;const f=n=>{const u=Math.min(1,(n-t0)/D);paint(d,u<.5?2*u*u:1-((-2*u+2)**2)/2);rc.style.strokeDashoffset=String(37.7*(1-u));if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)},2500)});
+    setTimeout(()=>el.classList.add('wipe'),5700);
+    setTimeout(()=>el.classList.add('done'),7150);
+    setTimeout(()=>el.classList.add('swap'),8900);
+    setTimeout(()=>{i=(i+1)%C.length;run()},9350);}
+  run();
+})();
+/* scroll progress */
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+/* reveal + nav */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const nl=[...document.querySelectorAll('nav a.l')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(s=>so.observe(s));
+
+</script>
+</body>
+</html>

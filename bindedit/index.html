@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BindEdit Project Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0e0e12;--ink2:#3a3a44;--mut:#74747f;--line:#e8e8ec;--soft:#f6f6f8;--o:#ff7a59;--g:#3cc49a;--b:#5aa6ff;--acc:#1f5eff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,sans-serif;letter-spacing:-.006em;overflow-x:clip;-webkit-font-smoothing:antialiased;counter-reset:sec}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;letter-spacing:-.025em}
+.in{max-width:1120px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px) 0}
+/* nav */
+.tn{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid transparent;transition:border-color .3s}
+.tn.sc{border-bottom-color:var(--line)}
+.tni{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px);height:56px;display:flex;align-items:center;gap:22px}
+.tn a{text-decoration:none;font:500 14px Inter;color:var(--mut);transition:color .2s}
+.tn a:hover{color:var(--ink)}
+.tn .tb{color:var(--ink);font:700 16px "Inter Tight";letter-spacing:-.03em;margin-right:auto}
+.tn .tl{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+/* hero */
+header.top{text-align:center;padding-top:clamp(48px,7vw,96px)}
+.kick{display:inline-flex;align-items:center;gap:8px;font:500 13px Inter;color:var(--ink2);padding:5px 12px 5px 6px;border:1px solid var(--line);border-radius:999px;margin-bottom:26px;text-decoration:none}
+.kick b{font-weight:600;color:#fff;background:var(--ink);border-radius:999px;padding:1px 9px;font-size:12px}
+h1{font-weight:700;font-size:clamp(52px,7.6vw,92px);line-height:1;letter-spacing:-.055em;display:inline-flex}
+h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(.25em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.sub{font:500 clamp(20px,2.4vw,30px)/1.25 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;color:var(--ink2);margin:16px auto 0;max-width:820px;text-wrap:balance}
+.au{margin-top:30px;font-size:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;color:var(--ink)}
+.au a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.au a:hover{border-bottom-color:currentColor}
+.au sup{font-size:.68em;margin-left:1px;color:var(--mut)}
+.au .me{font-weight:600}
+.af{color:var(--mut);font-size:14px;margin-top:6px}
+.btns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font:500 14.5px Inter;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px);background:#2a2a33}
+.btn.off{background:transparent;color:var(--mut);border:1px solid var(--line);pointer-events:none}
+.btn svg{width:16px;height:16px}
+.tldr{max-width:760px;margin:30px auto 0;color:var(--ink2);font-size:17px;line-height:1.65;text-wrap:pretty}
+/* teaser stage */
+.stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;text-align:left;margin-top:clamp(48px,6vw,80px)}
+.img{position:relative;border-radius:16px;overflow:hidden;background:#0e0e12;touch-action:none;cursor:ew-resize;user-select:none;box-shadow:0 1px 2px rgba(14,14,18,.06),0 24px 60px -20px rgba(14,14,18,.28)}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.img .mk{opacity:0}
+.img .out{clip-path:inset(0 0 0 var(--x,100%))}
+.img .att{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .6s}
+.img .bar{position:absolute;top:0;bottom:0;left:var(--x,100%);width:2px;margin-left:-1px;background:#fff;opacity:var(--bo,0)}
+.img .knob{position:absolute;top:50%;left:var(--x,100%);width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.3);opacity:var(--bo,0)}
+.lab{position:absolute;top:12px;padding:3px 9px;border-radius:6px;font:500 12px Inter;color:#fff;background:rgba(14,14,18,.5);backdrop-filter:blur(8px);transition:opacity .35s}
+.lab.l{left:12px}.lab.r{right:12px;opacity:0}
+.side .bench{font:500 12px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.prompt{font:500 clamp(20px,2.2vw,27px)/1.5 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em;margin:10px 0 26px;text-wrap:pretty}
+.tok{background:color-mix(in srgb,var(--c0) 28%,#fff);padding:.02em .22em;border-radius:.3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.gst{padding-top:16px;border-top:1px solid var(--line);margin-bottom:22px}
+.eqg{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ph{font:600 14.5px Inter;transition:color .4s}
+.dots{display:flex;gap:3px;width:112px;flex:none}
+.dots i{flex:1;height:3px;border-radius:2px;background:var(--line);transition:background .25s}
+.dots i.on{background:var(--ink)}.dots i.done{background:var(--ink2)}
+.eqf{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut);margin-top:8px}
+.thumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.thumbs button{aspect-ratio:1;padding:0;border:0;border-radius:8px;overflow:hidden;background:none;cursor:pointer;opacity:.45;outline:2px solid transparent;outline-offset:2px;transition:opacity .25s,outline-color .25s}
+.thumbs button:hover{opacity:.85}
+.thumbs button.on{opacity:1;outline-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.hint{font-size:13px;color:var(--mut);margin-top:14px}
+/* sections */
+h2{font-weight:600;font-size:clamp(28px,3.3vw,42px);line-height:1.12;letter-spacing:-.035em;margin-bottom:18px;max-width:860px;text-wrap:balance;counter-increment:sec}
+h2::before{content:counter(sec,decimal-leading-zero);display:block;font:500 13px Inter;letter-spacing:.04em;color:var(--mut);margin-bottom:14px}
+.note{font-size:15px;color:var(--mut);margin:0 0 14px;max-width:780px}
+.abs{max-width:820px;font-size:17px;line-height:1.75;color:var(--ink2);margin:0}
+.fig{margin-top:28px}
+.fig img,.q3 img{width:100%;display:block;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.cap{font-size:14px;color:var(--mut);margin-top:12px;max-width:880px}
+.cap b{color:var(--ink);font-weight:600}
+.two,.losses{display:grid;gap:clamp(20px,3vw,40px);margin-top:36px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.losses{grid-template-columns:repeat(3,minmax(0,1fr))}
+.leak,.loss{border-top:1px solid var(--ink);padding-top:16px}
+.leak h3,.loss h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.leak p,.loss p{margin:0;color:var(--mut);font-size:15px}
+.loss .sym{font:500 14px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut)!important;margin-bottom:6px}
+.loss .sym sub{font-size:.8em}
+.scroll{overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px;color:var(--ink2);margin:24px 0 4px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;border-radius:3px;flex:none}
+.q3{position:relative;min-width:760px;overflow:hidden;padding:12px 12px 84px}
+.q3 .in2{position:relative}
+.qmk{position:absolute;inset:0;pointer-events:none;z-index:3}
+.cell{position:absolute;border-radius:6px;animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+.cell.ok{box-shadow:0 0 0 2.5px #22a06b}
+.cell.ng{box-shadow:0 0 0 2.5px var(--tc)}
+.cell .bd{position:absolute;top:-10px;right:-10px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px Inter}
+.cell.ok .bd{background:#22a06b}.cell.ng .bd{background:var(--tc)}
+.cell .tg{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);max-width:112%;width:max-content;padding:3px 7px;border-radius:6px;color:#fff;font:500 10.5px/1.3 Inter;text-align:center}
+.cell .tg b{display:block;font-weight:600;font-size:11px}
+.cell.ng .tg{background:var(--tc)}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+.rowsel{position:absolute;left:0;right:0;border-radius:8px;box-shadow:0 0 0 9999px rgba(255,255,255,.7);transition:top .55s cubic-bezier(.4,0,.2,1),height .55s;pointer-events:none}
+.look{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:12px}
+.look button{all:unset;cursor:pointer;border-top:2px solid var(--line);padding-top:12px;font-size:13.5px;line-height:1.5;color:var(--mut);transition:border-color .3s,color .3s}
+.look button b{display:block;font:600 14.5px "Inter Tight";letter-spacing:-.015em;color:var(--ink);margin-bottom:4px}
+.look button.on{border-top-color:var(--ink);color:var(--ink2)}
+.look button:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums;margin-top:28px}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:var(--mut);font-size:12.5px}
+thead tr:last-child th{border-bottom-color:var(--ink)}
+td:first-child,th:first-child{text-align:left}
+tr.g th{color:var(--ink);text-align:center;border-bottom:0;font-weight:600}
+tr.ours td{background:var(--soft)}
+tr.ours td:first-child{font-weight:600}
+td.b1{font-weight:700}td.b2{text-decoration:underline;text-underline-offset:3px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:64px;align-items:start}
+h3.s{font-size:20px;font-weight:600;margin-bottom:4px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:14.5px;padding:6px 0;color:var(--ink2)}
+.row .t{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.row .t i{display:block;height:100%;border-radius:4px;background:#c9c9d1;transform-origin:left;animation:grow 1.2s cubic-bezier(.3,.9,.3,1) both}
+.row.ours{font-weight:600;color:var(--ink)}
+.row.ours .t i{background:var(--ink)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+@keyframes grow{from{transform:scaleX(0)}}
+pre{position:relative;background:var(--soft);border-radius:12px;padding:20px 22px;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;margin:24px 0 0}
+code{overflow-wrap:anywhere;white-space:pre-wrap}
+.cp{float:right;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 12.5px Inter;cursor:pointer}
+footer{max-width:1120px;margin:clamp(64px,8vw,112px) auto 0;padding:28px max(5vw,18px) 48px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;display:flex;justify-content:space-between}
+footer a{text-decoration:none}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.vis{opacity:1;transform:none}
+@media(max-width:860px){.stage,.res,.two,.losses{grid-template-columns:minmax(0,1fr)}.look{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}.tn .tl{gap:14px}.tn .tl a{font-size:13px}th,td{padding:7px 5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.af span{display:inline-block;margin:0 9px}.af sup{font-size:.7em;margin-right:2px}
+
+h1#ttl{display:inline-block;padding:0 .04em .08em;background:linear-gradient(90deg,#ff7a59,#ff5fa2,#a084ff,#5aa6ff,#ff7a59);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .9s cubic-bezier(.2,.7,.2,1) both,flow 8s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.img .prog{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:12px;padding:9px 18px 9px 10px;border-radius:999px;background:rgba(14,14,18,.6);backdrop-filter:blur(10px);color:#fff;opacity:0;transition:opacity .5s;pointer-events:none}
+.prog .ring{width:34px;height:34px;flex:none}
+.prog #rc{transition:stroke-dashoffset .15s linear}
+.prog .pt{font:600 clamp(14px,1.6vw,17px) Inter;display:inline-flex;align-items:baseline}
+.prog .ld{display:none;margin-left:8px;gap:3px}
+.prog.run .ld{display:inline-flex}
+.prog .ld i{width:5px;height:5px;border-radius:50%;background:#fff;animation:ld 1s ease-in-out infinite}
+.prog .ld i:nth-child(2){animation-delay:.15s}.prog .ld i:nth-child(3){animation-delay:.3s}
+@keyframes ld{0%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-5px);opacity:1}}
+.side .dots{display:none}
+.stage{max-width:960px;margin-left:auto;margin-right:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+
+.qtabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 22px}
+.qtabs button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid var(--line);font:500 14px Inter;color:var(--ink2);transition:background .25s,color .25s,border-color .25s}
+.qtabs button span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft);font:600 12px Inter;color:var(--mut)}
+.qtabs button:hover{border-color:#cfcfd6}
+.qtabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.qtabs button.on span{background:rgba(255,255,255,.18);color:#fff}
+.qtabs button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.qprompt{font:500 clamp(18px,2vw,22px)/1.5 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 18px}
+.qprompt u{text-underline-offset:4px}
+.qgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+.qc{margin:0}
+.qc img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:10px;background:var(--soft)}
+.qc.ok img,.qc.ng img{box-shadow:0 0 0 2px var(--tc)}
+.qc figcaption{margin-top:10px;font-size:13px;line-height:1.45;color:var(--mut)}
+.qc figcaption b{display:block;font-weight:600;color:var(--ink);font-size:13.5px}
+.qc .vd{display:block;color:var(--tc);font-weight:600;margin-top:2px}
+.qc .nt{display:block}
+.qdesc{margin:22px 0 0;max-width:820px;color:var(--ink2);font-size:15.5px}
+.qpanel{opacity:0;transform:translateY(6px)}
+.qpanel.in{opacity:1;transform:none;transition:opacity .45s,transform .45s}
+.qfull{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+.qfull summary{cursor:pointer;font:500 14.5px Inter;color:var(--ink2)}
+.qfull summary:hover{color:var(--ink)}
+.qfimg{min-width:760px;margin-top:16px}
+.qfimg img{width:100%;display:block;border-radius:10px;border:1px solid var(--line)}
+@media(max-width:860px){.qgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.qtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*max(5vw,18px));padding-right:max(5vw,18px)}.qtabs button{flex:none}}
+
+.qtabs{gap:12px 28px}
+.qg{display:flex;align-items:center;gap:8px;flex:none}
+.qg .ql{font:500 12px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-right:4px}
+.qtabs button{padding:8px 14px}
+</style>
+</head>
+<body>
+<nav class="tn"><div class="tni"><a class="tb" href="#">BindEdit</a><span class="tl"><a href="#leakage">Leakage</a><a href="#method">Method</a><a href="#results">Results</a><a href="#bibtex">BibTeX</a></span></div></nav>
+<header class="band top"><div class="in">
+  <a class="kick" href="https://arxiv.org/abs/2606.18906"><b>arXiv</b>Preprint 2026</a><br>
+  <h1 id="ttl" aria-label="BindEdit"></h1>
+  <div class="sub">Taming Attention Leakage for Precise Multi-Object Image Editing</div>
+  <div class="au"><a class="me" href="../index.html">Chaewon Park<sup>1</sup></a><span>Soyoon Lee<sup>1</sup></span><span>Naeun Lee<sup>2</sup></span><span>Minjung Shin<sup>2,&dagger;</sup></span><span>Seogkyu Jeon<sup>3,&dagger;</sup></span><a href="https://scholar.google.com/citations?user=-imqSqoAAAAJ">Kibeom Hong<sup>1,&dagger;</sup></a></div>
+  <div class="af"><span><sup>1</sup>Sookmyung Women's University</span><span><sup>2</sup>Yonsei University</span><span><sup>3</sup>Samsung Research</span></div>
+  <div class="af"><sup>&dagger;</sup>Corresponding authors</div>
+  <div class="btns">
+    <a class="btn" href="https://arxiv.org/abs/2606.18906"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Paper</a>
+    <a class="btn off" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>Code soon</a>
+  </div>
+  <p class="tldr">BindEdit is a training-free framework that resolves Edit-Token Leakage and Source Dominance Leakage by steering the intermediate latent with attention-level guidance losses, editing all objects at once within a single diffusion trajectory.</p>
+
+  <div class="stage" id="stage">
+    <div class="img" id="img"><img id="iS" alt="Source image"><img class="mk" id="iM" alt=""><canvas class="att" id="att"></canvas><img class="out" id="iO" alt="BindEdit result"><div class="prog" id="prog"><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset=".35" stop-color="#ff5fa2"/><stop offset=".7" stop-color="#a084ff"/><stop offset="1" stop-color="#5aa6ff"/></linearGradient></defs><circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="4"/><circle id="rc" cx="18" cy="18" r="14" fill="none" stroke="url(#rg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="87.96" stroke-dashoffset="87.96" transform="rotate(-90 18 18)"/></svg><span class="pt"><span id="pph"></span><span class="ld"><i></i><i></i><i></i></span></span></div>
+      <span class="bar"></span><span class="knob">&#8596;</span><span class="lab l" id="lL">Source + Mask</span><span class="lab r" id="lR">BindEdit</span></div>
+    <div class="side" style="text-align:left">
+      <div class="bench" id="bench"></div>
+      <div class="prompt" id="pr"></div>
+      <div class="gst"><div class="eqg"><span class="ph" id="ph">Edit-Token Leakage</span><span class="dots" id="gd"></span></div>
+      <div class="eqf">z<sub>t</sub> ← z<sub>t</sub> − η ∇<sub>z<sub>t</sub></sub>(L<sub>bind</sub> + L<sub>supp</sub> + L<sub>fidelity</sub>)</div></div>
+      <div class="thumbs" id="th"></div>
+      <div class="hint">Attention map of the target tokens. Each square takes the color of the token with the strongest attention on that patch, and its size shows the strength. Pick a case, or drag across the image to compare.</div>
+    </div>
+
+</div>
+</div></header>
+
+<section class="band"><div class="in">
+  <h2 id="leakage">Two forms of attention leakage in multi-object editing</h2>
+  <p class="note" style="font-size:16.5px;max-width:860px;margin-bottom:16px">Editing leakage originates in the attention distributions encoded from the source image rather than in text embeddings, and therefore persists under embedding-level intervention. Columns are ordered by binding level, from attention (ours) to textual (ALE-Edit) to none (Edit-Friendly).</p>
+  <div class="fig"><img src="static/fig1.jpg" alt="Figure 1 of the paper" loading="lazy"></div>
+  <div class="two">
+    <div class="leak"><h3>Edit-Token Leakage</h3><p>Ambiguous token-region alignment blends different target objects. Without binding, target tokens (e.g., “teddy bear”) activate beyond their regions.</p></div>
+    <div class="leak"><h3>Source Dominance Leakage</h3><p>Tokens of unchanged source objects overwhelm the attention intended for target entities. Under textual binding, self-attention propagates the visual features of the preserved object (e.g., an apple) onto edited regions.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Abstract</h2>
+  <p class="abs">Real image editing enables precise manipulation of visual content, yet existing methods often fail in complex multi-object scenarios, causing semantic blending, object duplication, or incomplete edits. We attribute these failures to attention leakage and show that editing leakage originates in the attention distributions encoded from the source image rather than in text embeddings, and therefore persists under embedding-level intervention. We identify two distinct forms. Edit-Token Leakage arises when ambiguous token-region alignment blends different target objects, and Source Dominance Leakage arises when tokens of unchanged source objects overwhelm the attention intended for target entities. To resolve both, we propose <b>BindEdit</b>, a training-free framework that enforces attention-level constraints within a single diffusion trajectory. BindEdit jointly regularizes cross- and self-attention to bind each target token group to its spatial region with instance-level separation, re-balances cross-attention to suppress residual source semantics within editable regions, and applies a region fidelity term that keeps each target concept coherent across its editing mask. Unlike decompose-and-merge pipelines, BindEdit edits all objects at once, preserving scene harmony while keeping runtime and memory constant. We further introduce the Extended Multi-Object Benchmark, which controls the number of edited objects to evaluate how editing quality scales with complexity. Extensive experiments on both UNet- and MMDiT-based diffusion models demonstrate that BindEdit produces edits with the best overall alignment to the target prompt and the strongest human preference across three benchmarks, remaining stable as the number of edited objects grows.</p>
+</div></section>
+
+
+<section class="band"><div class="in">
+  <h2 id="method">Method</h2>
+  <div class="fig"><img src="static/fig2.jpg" alt="Figure 2, overview of BindEdit" loading="lazy"></div>
+  <div class="cap"><b>Overview of BindEdit.</b> Three attention-level losses guide denoising within a single trajectory. BindEdit formulates these constraints as differentiable guidance losses and directly steers the intermediate latent variables z<sub>t</sub> throughout denoising with a gradient step z<sub>t</sub> ← z<sub>t</sub> − η∇<sub>z<sub>t</sub></sub>L<sub>edit</sub>, without modifying the pretrained denoising network.</div>
+  <div class="losses">
+    <div class="loss"><div class="sym" style="color:var(--o)">L<sub>bind</sub></div><h3>Attention Binding Guidance</h3><p>Resolves Edit-Token Leakage by jointly regularizing cross- and self-attention to concentrate each target token group within its region with instance-level separation.</p></div>
+    <div class="loss"><div class="sym" style="color:var(--g)">L<sub>supp</sub></div><h3>Source Suppression Guidance</h3><p>Resolves Source Dominance Leakage by suppressing the source and background activations that persist from inversion.</p></div>
+    <div class="loss"><div class="sym" style="color:var(--b)">L<sub>fidelity</sub></div><h3>Region Fidelity Regularization</h3><p>Consolidates fragmented attention within each mask.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Qualitative comparisons</h2>
+  <p class="note" style="font-size:16px;margin-bottom:12px">BindEdit resolves both leakages through three attention-level guidance losses within a single diffusion trajectory.</p>
+  <div class="qtabs" id="qtabs" role="tablist"></div>
+  <div class="qpanel" id="qpanel">
+    <p class="qprompt" id="qprompt"></p>
+    <div class="qgrid" id="qgrid"></div>
+    <p class="qdesc" id="qdesc"></p>
+  </div>
+  <details class="qfull"><summary>Full comparison with all methods (Figure 3)</summary>
+    <div class="scroll"><div class="qfimg"><img src="static/fig3.jpg" alt="Figure 3, qualitative comparisons" loading="lazy"></div></div>
+    <div class="cap">LoMOE-Bench, OIR-Bench and the Extended Multi-Object Benchmark. Masks and target tokens of the same color correspond, and underlined tokens are source concepts to preserve.</div>
+  </details>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2 id="results">Best overall alignment to the target prompt across three benchmarks</h2>
+  <div class="scroll"><table id="t1"><thead>
+    <tr class="g"><th></th><th colspan="3">Multi-Object-bench</th><th colspan="3">LoMOE-bench</th><th colspan="3">OIR-bench</th><th colspan="3">Average</th></tr>
+    <tr><th>Method</th><th>C-obj. ↑</th><th>C-img. ↑</th><th>LPIPS ↓</th><th>C-obj. ↑</th><th>C-img. ↑</th><th>LPIPS ↓</th><th>C-obj. ↑</th><th>C-img. ↑</th><th>LPIPS ↓</th><th>C-obj. ↑</th><th>C-img. ↑</th><th>LPIPS ↓</th></tr>
+  </thead><tbody></tbody></table></div>
+  <div class="cap">C-obj. and C-img. are CLIP-object and CLIP-image. Bold and underline mark the best and second-best score.</div>
+  <div class="res">
+    <div><h3 class="s">User study</h3><p class="note">Preference rate (%) over the three benchmarks.</p><div id="bars"></div></div>
+    <div><h3 class="s">Ablation</h3><div class="fig"><img src="static/fig4.jpg" alt="Figure 4, ablation" loading="lazy"></div>
+    <div class="cap">Adding each loss term progressively resolves attribute blending, source dominance, and fragmented attention.</div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2 id="bibtex">BibTeX</h2>
+  <pre><button class="cp" id="cp">Copy</button><code id="bib">@article{park2026bindedit,
+  title   = {BindEdit: Taming Attention Leakage for Precise Multi-Object Image Editing},
+  author  = {Park, Chaewon and Lee, Soyoon and Lee, Naeun and Shin, Minjung and Jeon, Seogkyu and Hong, Kibeom},
+  journal = {arXiv preprint arXiv:2606.18906},
+  year    = {2026}
+}</code></pre>
+</div></section>
+<footer><span>BindEdit · 2026</span><a href="../index.html">Chaewon Park</a></footer>
+
+<script>
+{
+const P='../images/be/';
+const CASES=[{"id": "m4", "bench": "Multi-Object-bench", "ar": 1.0, "p": ["An ", ["orange", "#ff7a59", 0.26, 0.568], ", a ", ["green apple", "#ffbf3c", 0.414, 0.717], " and a ", ["lemon", "#3cc49a", 0.508, 0.543], " with a ", ["wooden bowl", "#5aa6ff", 0.762, 0.301], " on a dark court"]}, {"id": "s6", "bench": "Extended Multi-Object", "ar": 1.0, "p": ["Vintage furniture including ", ["a white leather lounge chair", "#ff7a59", 0.27, 0.816], ", ", ["a brown sofa", "#ffbf3c", 0.729, 0.863], ", ", ["glass display cabinet", "#3cc49a", 0.438, 0.564], ", ", ["a golden statue", "#5aa6ff", 0.721, 0.68], ", ", ["a clock", "#a084ff", 0.877, 0.379], " and two oval mirrors"]}, {"id": "m1", "bench": "OIR-bench", "ar": 1.0449, "p": ["A ", ["crochet cat", "#ff7a59", 0.516, 0.306], " and ", ["a golden cup", "#ffbf3c", 0.504, 0.704]]}, {"id": "s1", "bench": "LoMOE-bench", "ar": 1.0, "p": [["Grapes", "#ff7a59", 0.58, 0.23], ", a ", ["blueberry", "#ffbf3c", 0.289, 0.559], ", a ", ["steel spoon", "#3cc49a", 0.766, 0.596], ", a ", ["checkered table cloth", "#5aa6ff", 0.689, 0.865], " and ", ["plastic straws", "#a084ff", 0.287, 0.848], " on a wooden table"]}, {"id": "m0", "bench": "LoMOE-bench", "ar": 1.0, "p": ["An ", ["origami duck", "#ff7a59", 0.395, 0.494], " and a ", ["crochet duck", "#ffbf3c", 0.65, 0.52], " on wooden table"]}, {"id": "s2", "bench": "OIR-bench", "ar": 1.0, "p": ["An ", ["origami rabbit", "#ff7a59", 0.326, 0.441], " wearing glasses lay on ", ["a newspaper", "#ffbf3c", 0.652, 0.797]]}, {"id": "m2", "bench": "LoMOE-bench", "ar": 1.0, "p": ["A ", ["stone statue", "#ff7a59", 0.502, 0.564], " holding a ", ["golden pole", "#ffbf3c", 0.748, 0.494], " in the wild"]}];
+const TC=['#ff7a59','#ffbf3c','#3cc49a','#5aa6ff','#a084ff','#ff7a59','#ffbf3c','#3cc49a'];
+/* title letters in mask colors */
+const M=['#f4a18a','#f5cf7c','#8fd3b8','#93bdf0','#bba8f2','#f4a18a','#f5cf7c','#8fd3b8'];
+const ttl=document.getElementById('ttl');
+ttl.textContent='BindEdit';
+/* stage */
+const st=document.getElementById('stage'),box=document.getElementById('img'),iS=document.getElementById('iS'),iM=document.getElementById('iM'),iO=document.getElementById('iO'),pr=document.getElementById('pr'),bench=document.getElementById('bench'),th=document.getElementById('th'),lR=document.getElementById('lR'),lL=document.getElementById('lL');
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,timers=[],raf=0,auto=true;
+CASES.forEach((c,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Case '+(i+1));const im=document.createElement('img');im.alt='';im.src=P+c.id+'_out.jpg';b.append(im);b.onclick=()=>{auto=false;show(i)};th.append(b)});
+function setX(v){box.style.setProperty('--x',v+'%')}
+function step(){}
+function anim(dur,f,done){const my=gen,t0=performance.now();const g=n=>{if(my!==gen)return;const u=Math.min((n-t0)/dur,1);f(u);if(u<1)requestAnimationFrame(g);else done&&done()};requestAnimationFrame(g)}
+let gen=0;function clear(){gen++;document.getElementById('prog')&&document.getElementById('prog').classList.remove('run');timers.forEach(clearTimeout);timers=[]}
+function later(f,t){timers.push(setTimeout(f,t))}
+const att=document.getElementById('att'),ph=document.getElementById('ph'),gd=document.getElementById('gd'),STEPS=8;
+gd.innerHTML='<i></i>'.repeat(STEPS);
+const G=22,cache={};
+const hex=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+function blur(a,w,h,r){let o=a;for(let pass=0;pass<2;pass++){const t1=new Float32Array(w*h),t2=new Float32Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let s=0,n=0;for(let k=-r;k<=r;k++){const xx=x+k;if(xx>=0&&xx<w){s+=o[y*w+xx];n++}}t1[y*w+x]=s/n}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let s=0,n=0;for(let k=-r;k<=r;k++){const yy=y+k;if(yy>=0&&yy<h){s+=t1[yy*w+x];n++}}t2[y*w+x]=s/n}o=t2}return o}
+function prep(c,cb){if(cache[c.id])return cb(cache[c.id]);const im=new Image();im.onload=()=>{
+  const gh=Math.round(G/c.ar),cv=document.createElement('canvas');cv.width=G;cv.height=gh;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(im,0,0,G,gh);
+  let px;try{px=g.getImageData(0,0,G,gh).data}catch(e){return}
+  const toks=c.p.filter(s=>typeof s!=='string'),cols=toks.map(s=>hex(s[1]));
+  const own=cols.map(cl=>{const m=new Float32Array(G*gh);for(let i=0;i<G*gh;i++){const r=px[i*4],gg=px[i*4+1],b=px[i*4+2],a=px[i*4+3];m[i]=(a>100&&Math.abs(r-cl[0])+Math.abs(gg-cl[1])+Math.abs(b-cl[2])<60)?1:0}return m});
+  let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;const mkn=()=>blur(Float32Array.from({length:G*gh},rnd),G,gh,1).map(v=>Math.max(0,Math.min(1,(v-.5)*3+.5)));
+  const init=own.map((m,k)=>{const others=new Float32Array(G*gh);own.forEach((o,j)=>{if(j!==k)for(let i=0;i<o.length;i++)others[i]+=o[i]});
+    const nz=mkn(),a=blur(m,G,gh,1),b=blur(others,G,gh,1);return a.map((v,i)=>Math.min(1,.55*v*(.4+.8*nz[i])+.95*b[i]*(.15+.95*nz[i])+.14*nz[i]))});
+  const tgt=own.map(m=>m.map(v=>v));
+  const fc=document.createElement('canvas');fc.width=G;fc.height=gh;
+  cache[c.id]={gh,cols,init,tgt,fc};cb(cache[c.id])};im.src=P+c.id+'_maskp.png'}
+function paint(d,u){const {gh,cols,init,tgt}=d,W=att.clientWidth,H=att.clientHeight,dp=Math.min(devicePixelRatio||1,2);
+  if(att.width!==Math.round(W*dp)){att.width=Math.round(W*dp);att.height=Math.round(H*dp)}
+  const x=att.getContext('2d'),cw=att.width/G,ch=att.height/gh;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,att.width,att.height);
+  x.fillStyle='rgba(10,10,14,.3)';x.fillRect(0,0,att.width,att.height);
+  x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=1;x.beginPath();
+  for(let c=1;c<G;c++){x.moveTo(Math.round(c*cw)+.5,0);x.lineTo(Math.round(c*cw)+.5,att.height)}
+  for(let r=1;r<gh;r++){x.moveTo(0,Math.round(r*ch)+.5);x.lineTo(att.width,Math.round(r*ch)+.5)}x.stroke();
+  for(let r=0;r<gh;r++)for(let c=0;c<G;c++){const i=r*G+c;let mx=0,am=0;
+    cols.forEach((cl,k)=>{const v=Math.max(0,init[k][i]+(tgt[k][i]-init[k][i])*u);if(v>mx){mx=v;am=k}});
+    if(mx<.05)continue;const R=cols[am][0],Gg=cols[am][1],B=cols[am][2],S=1;const a=Math.min(1,mx),sz=Math.sqrt(a)*.86;const w=cw*sz,h=ch*sz;
+    x.fillStyle='rgba('+(R/S|0)+','+(Gg/S|0)+','+(B/S|0)+','+(.28+.3*a)+')';
+    x.beginPath();x.roundRect?x.roundRect(c*cw+(cw-w)/2,r*ch+(ch-h)/2,w,h,Math.min(w,h)*.18):x.rect(c*cw+(cw-w)/2,r*ch+(ch-h)/2,w,h);x.fill()}}
+const ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2;
+const prog=document.getElementById('prog'),rc=document.getElementById('rc'),pph=document.getElementById('pph'),pst=document.getElementById('pst');const ring=u=>{rc.style.strokeDashoffset=String(87.96*(1-u))};
+new MutationObserver(()=>{pph.textContent=ph.textContent;pph.style.color=ph.style.color==='rgb(211, 58, 58)'?'#ff8a8a':ph.style.color==='rgb(31, 157, 107)'?'#5fe0a8':''}).observe(ph,{childList:true,characterData:true,subtree:true,attributes:true});
+function dots(k){[...gd.children].forEach((d,j)=>{d.classList.toggle('on',j===k);d.classList.toggle('done',j<k)});if(k<0)ring(0);if(k>=STEPS){ring(1);prog.classList.remove('run')}}
+function show(i){
+  clear();cur=i;const c=CASES[i];
+  [...th.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+  box.style.aspectRatio=c.ar;iS.src=P+c.id+'_src.jpg';iM.src=P+c.id+'_maskp.png';iO.src=P+c.id+'_out.jpg';
+  bench.textContent=c.bench;
+  pr.innerHTML=c.p.map(s=>typeof s==='string'?esc(s):'<span class="tok" style="--c0:'+esc(s[1])+'">'+esc(s[0])+'</span>').join('');
+  setX(100);box.style.setProperty('--bo',0);iM.style.transition='opacity .7s';iM.style.opacity=0;prog.style.opacity=att.style.opacity=0;lR.style.opacity=0;lL.style.opacity=1;lL.textContent='Source';dots(-1);
+  ph.textContent='Input: source, masks and prompt';ph.style.color='';
+  prep(c,d=>{if(cur!==i)return;
+    paint(d,0);
+    if(reduce){iM.style.opacity=.6;lL.textContent='Source + Mask';return}
+    later(()=>{iM.style.opacity=.6;lL.textContent='Source + Mask'},400);
+    later(()=>{iM.style.opacity=0;prog.style.opacity=att.style.opacity=1;lL.textContent='Attention map';ph.textContent='Edit-Token Leakage';ph.style.color='#d33a3a'},2000);
+    const T0=3600,STEP=650;
+    later(()=>{ph.textContent='Optimizing zₜ';ph.style.color='';prog.classList.add('run');
+      anim(STEPS*STEP,u=>{const k=Math.min(STEPS-1,Math.floor(u*STEPS)),f=u*STEPS-k;paint(d,(k+ease(Math.min(1,f*1.3)))/STEPS);dots(k);ring(u)},()=>{dots(STEPS);ph.textContent='Attention within each region';ph.style.color='#1f9d6b'})},T0);
+    const TW=T0+STEPS*STEP+1500;
+    later(()=>{prog.style.opacity=0;ph.textContent='Edited result';ph.style.color=''},TW);
+    later(()=>{box.style.setProperty('--bo',1);anim(2400,u=>setX(100-100*ease(u)),()=>{box.style.setProperty('--bo',0);att.style.opacity=0;lR.style.opacity=1;lL.style.opacity=0})},TW+500);
+    if(auto)later(()=>show((i+1)%CASES.length),TW+500+2400+3200);
+  });
+}
+let drag=false;
+const pos=e=>{const B=box.getBoundingClientRect();setX(Math.max(0,Math.min(100,(e.clientX-B.left)/B.width*100)))};
+box.addEventListener('pointerdown',e=>{auto=false;clear();prog.style.opacity=att.style.opacity=0;iM.style.opacity=0;lL.textContent='Source';drag=true;box.setPointerCapture(e.pointerId);box.style.setProperty('--bo',1);lR.style.opacity=1;lL.style.opacity=1;ph.textContent='Edited result';ph.style.color='';pos(e)});
+box.addEventListener('pointermove',e=>{if(drag)pos(e)});
+box.addEventListener('pointerup',()=>drag=false);
+show(0);
+const tn=document.querySelector('.tn');addEventListener('scroll',()=>tn.classList.toggle('sc',scrollY>8),{passive:true});
+document.querySelectorAll('section .in>*').forEach(e=>e.classList.add('rv'));const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+/* qualitative comparisons */
+const NAMES=['BindEdit (UNet)','BindEdit (MMDiT)','LayerEdit','IDAttn','ALE-Edit','SplitFlow','LoMOE','OIR','Edit-Friendly'];
+const TY={et:['Edit-Token Leakage','#8b5cf6'],sd:['Source Dominance Leakage','#e5484d'],ie:['Incomplete edit','#6a6777']};
+const HC=['#ff9a3c','#6fcf3c','#a084ff','#3cc9e0'];
+const ROWS=[
+ {g:'Appearance',t:'Two ducks',p:['An ',['origami duck',0],' and a ',['crochet duck',1],' on wooden table'],good:'Edit-Token Leakage resolved',bad:[[3,'et','Both ducks turn crochet'],[8,'et','Both ducks turn origami']],d:'IDAttn and Edit-Friendly show Edit-Token Leakage, giving both ducks the same material. BindEdit edits the origami duck and the crochet duck without cross-object interference.'},
+ {g:'Appearance',t:'Cat and cup',p:['A ',['crochet cat',0],' and ',['a golden cup',1],'.'],good:'Both leakages resolved',bad:[[4,'sd','The source cat remains'],[8,'et','The cup turns crochet']],d:'ALE-Edit shows Source Dominance Leakage and Edit-Friendly shows Edit-Token Leakage. BindEdit resolves both.'},
+ {g:'Appearance',t:'Statue and pole',p:['A ',['stone statue',0],' holding a ',['golden pole',1],' in the wild'],good:'Edit-Token Leakage resolved',bad:[[2,'ie','The pole is not golden'],[3,'et','The statue loses its stone texture']],d:'LayerEdit leaves an incomplete edit and IDAttn shows Edit-Token Leakage. BindEdit edits both objects.'},
+ {g:'Semantic',t:'Keep one object',p:[['Four teddy bears',0],' and ',['an apple',-1],' in front of a white background'],good:'Both leakages resolved',bad:[[7,'sd','The targets stay apples'],[8,'et','The preserved apple is edited']],d:'OIR shows Source Dominance Leakage and Edit-Friendly shows Edit-Token Leakage on the preserved apple. BindEdit edits the four target regions and preserves the apple.'},
+ {g:'Semantic',t:'Many objects',p:['An ',['orange',0],', a ',['green apple',1],' and a ',['lemon',2],' with a ',['wooden bowl',3],' on a dark court'],good:'Source Dominance Leakage resolved',bad:[[4,'sd','The racket remains'],[7,'ie','Orange, lemon and bowl are missing']],d:'ALE-Edit shows Source Dominance Leakage and OIR leaves an incomplete edit. BindEdit edits densely populated scenes of four distinct entities without cross-object interference.'}];
+const qtabs=document.getElementById('qtabs'),qpanel=document.getElementById('qpanel'),qprompt=document.getElementById('qprompt'),qgrid=document.getElementById('qgrid'),qdesc=document.getElementById('qdesc');
+{const gs=[...new Set(ROWS.map(r=>r.g))];qtabs.innerHTML=gs.map(g=>'<div class="qg"><span class="ql">'+g+'</span>'+ROWS.map((r,i)=>r.g!==g?'':'<button role="tab" data-i="'+i+'">'+r.t+'</button>').join('')+'</div>').join('')}
+ROWS.forEach((r,i)=>['src','mask',...[0,1,...r.bad.map(b=>b[0])].map(c=>'c'+c)].forEach(k=>{const im=new Image();im.src='q/r'+i+'_'+k+'.jpg'}));
+let qi=-1,qa=true,qt=0;
+const card=(src,name,cls,verdict,col)=>'<figure class="qc '+cls+'"'+(col?' style="--tc:'+col+'"':'')+'><img src="'+src+'" alt="'+esc(name)+'"><figcaption><b>'+esc(name)+'</b>'+(verdict||'')+'</figcaption></figure>';
+function pickRow(i){if(i===qi)return;qi=i;const r=ROWS[i];qtabs.querySelectorAll('button').forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  qpanel.classList.remove('in');void qpanel.offsetWidth;
+  qprompt.innerHTML=r.p.map(x=>typeof x==='string'?esc(x):x[1]<0?'<u>'+esc(x[0])+'</u>':'<span class="tok" style="--c0:'+HC[x[1]]+'">'+esc(x[0])+'</span>').join('');
+  let h=card('q/r'+i+'_src.jpg','Source image','in','')+card('q/r'+i+'_mask.jpg','Edit mask','in','');
+  h+=[0,1].map(c=>card('q/r'+i+'_c'+c+'.jpg',NAMES[c],'ok','<span class="vd">&#10003; '+r.good+'</span>','#22a06b')).join('');
+  h+=r.bad.map(g=>{const ty=TY[g[1]];return card('q/r'+i+'_c'+g[0]+'.jpg',NAMES[g[0]],'ng','<span class="vd">&#10005; '+ty[0]+'</span><span class="nt">'+g[2]+'</span>',ty[1])}).join('');
+  qgrid.innerHTML=h;qdesc.textContent=r.d;qpanel.classList.add('in')}
+qtabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{qa=false;clearInterval(qt);pickRow(+b.dataset.i)});
+pickRow(0);if(!reduce)qt=setInterval(()=>{if(qa)pickRow((qi+1)%ROWS.length)},7000);
+/* table */
+const T=[["BindEdit (Ours-UNet)",.2679,.3335,.1415,.2778,.3340,.1592,.2802,.3453,.0923,.2753,.3376,.1310,1],["BindEdit (Ours-MMDiT)",.2689,.3348,.1796,.2779,.3268,.1956,.2803,.3460,.1128,.2757,.3359,.1627,1],["LayerEdit (2026)",.2561,.2949,.2010,.2748,.3102,.1410,.2720,.3224,.0696,.2676,.3092,.1372],["IDAttn (2026)",.2658,.3172,.0941,.2738,.3141,.0987,.2689,.3161,.0941,.2695,.3158,.0956],["ALE-Edit (2025)",.2576,.3152,.1110,.2517,.3105,.1074,.2790,.3329,.0914,.2628,.3195,.1033],["SplitFlow (2025)",.2617,.3334,.2001,.2668,.3338,.2111,.2748,.3416,.1224,.2678,.3363,.1779],["LoMOE (2024)",.2651,.3116,.0805,.2776,.3200,.0892,.2820,.3334,.0561,.2749,.3217,.0753],["OIR (2023)",.2485,.2874,.1059,.2572,.3112,.1052,.2716,.3339,.0723,.2591,.3108,.0945],["Edit-Friendly (2024)",.2594,.3273,.1696,.2680,.3288,.1880,.2716,.3338,.1076,.2663,.3300,.1551]];
+const rk=[];for(let c=1;c<=12;c++){const lo=c%3===0;const s=[...new Set(T.map(r=>r[c]))].sort((a,b)=>lo?a-b:b-a);rk[c]=s}
+document.querySelector('#t1 tbody').innerHTML=T.map(r=>'<tr'+(r[13]?' class="ours"':'')+'><td>'+r[0]+'</td>'+r.slice(1,13).map((v,i)=>'<td class="'+(v===rk[i+1][0]?'b1':v===rk[i+1][1]?'b2':'')+'">'+v.toFixed(4)+'</td>').join('')+'</tr>').join('');
+const U=[["BindEdit (Ours)",30.8,1],["ALE-Edit (2025)",16.7],["IDAttn (2026)",16.0],["LoMOE (2024)",11.9],["SplitFlow (2025)",11.3],["LayerEdit (2026)",10.3],["OIR (2023)",3.0]];
+document.getElementById('bars').innerHTML=U.map((u,i)=>'<div class="row'+(u[2]?' ours':'')+'"><span>'+u[0]+'</span><span class="t"><i style="width:'+(u[1]/31*100)+'%;animation-delay:'+(i*90)+'ms"></i></span><span class="v">'+u[1].toFixed(1)+'</span></div>').join('');
+document.getElementById('cp').onclick=()=>{try{navigator.clipboard.writeText(document.getElementById('bib').textContent).then(()=>{const b=document.getElementById('cp');b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1300)}).catch(()=>{})}catch(e){}};
+}
+</script>
+</body>
+</html>
