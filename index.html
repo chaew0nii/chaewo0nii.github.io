@@ -273,11 +273,16 @@
   .th.fc .fc-hi img{transition:filter .9s}
   .th.fc.sp .fc-half{opacity:1}
   .th.fc.gain .fc-hi img{filter:brightness(.35)}
-  .fc-s{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);text-align:center;font:600 9px/1.3 Inter,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:5px;white-space:nowrap;opacity:0;transition:opacity .4s}
+  .fc-s{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);text-align:center;font:600 9px/1.3 Inter,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:5px;white-space:nowrap;opacity:0;transition:opacity .4s}
   .th.fc.gain .fc-s{opacity:1}
   .th.fc.gain .fc-lo .fc-s b{color:#7ee0a8}.th.fc.gain .fc-hi .fc-s b{color:#ff9a9a}
   .th.fc.wipe .fc-half{opacity:0;transition:opacity .3s 1.3s}
   .th.fc .fc-mode{font-size:9.5px}
+  .fc-wf{position:absolute;left:50%;top:44%;width:30%;transform:translate(-50%,-50%) scale(.8);opacity:0;transition:opacity .45s,transform .45s;text-align:center;pointer-events:none}
+  .fc-wf img{position:static!important;width:100%!important;height:auto!important;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px #fff,0 3px 10px rgba(0,0,0,.5)}
+  .fc-wf span{display:inline-block;margin-top:3px;font:600 8.5px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.6);padding:0 5px;border-radius:3px}
+  .th.fc.gain .fc-wf{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .th.fc.wipe .fc-wf{opacity:0;transition:opacity .3s 1.1s}
   .th.fc.swap img.fc-out{opacity:0;transition:opacity .4s}
 </style>
 </head>
@@ -352,13 +357,14 @@
     </div>
   </div>
   <div class="pub rv" id="pub-C2" data-area="selected">
-    <div class="th fc" id="fc" aria-label="FCEdit example: Fourier low and high frequency of the source, then the edited result">
+    <div class="th fc" id="fc" aria-label="FCEdit example: goat to horse. Fourier low and high frequency of the source with the Wiener gain, then the edited result">
       <img class="fc-src" src="images/fc_src.jpg" alt="">
       <div class="fc-half fc-lo"><img src="images/fc_low.jpg" alt=""><span class="fc-s">Low freq.<br><b>trusted</b></span></div>
       <div class="fc-half fc-hi"><img src="images/fc_high.jpg" alt=""><span class="fc-s">High freq.<br><b>suppressed</b></span></div>
+      <div class="fc-wf"><img src="images/fc_w.jpg" alt=""><span>Wiener gain</span></div>
       <img class="fc-out" src="images/fc_out.jpg" alt="">
       <span class="ov-lab ov-l fc-mode" id="fcm">Source</span>
-      <span class="ov-lab ov-c fc-p">cat &#8594; dog</span>
+      <span class="ov-lab ov-c fc-p">goat &#8594; horse</span>
     </div>
     <div>
       <h4>[C2] FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing <span class="badge accepted">AAAI 2027</span></h4>
