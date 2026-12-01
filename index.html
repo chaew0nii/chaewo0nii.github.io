@@ -278,6 +278,12 @@
   .th.fc.gain .fc-lo .fc-s b{color:#7ee0a8}.th.fc.gain .fc-hi .fc-s b{color:#ff9a9a}
   .th.fc.wipe .fc-half{opacity:0;transition:opacity .3s 1.3s}
   .th.fc .fc-mode{font-size:9.5px}
+  .th.fc img.fc-fe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+  .th.fc.fe img.fc-fe{opacity:1}
+  .fc-ring{position:absolute;left:52%;top:20%;width:40%;height:64%;border:2px dashed #ff4d4d;border-radius:50%;opacity:0;transition:opacity .35s,border-color .3s;pointer-events:none}
+  .th.fc.ring .fc-ring{opacity:1}.th.fc.ok .fc-ring{border-color:#3ddc84}
+  .fc-note{position:absolute;right:6px;top:26px;font:600 9px Inter,sans-serif;color:#fff;background:#e5484d;padding:1px 6px;border-radius:4px;opacity:0;transition:opacity .35s}
+  .th.fc.ring .fc-note{opacity:1}.th.fc.ok .fc-note{background:#22a06b}
   .th.fc.swap img.fc-out{opacity:0;transition:opacity .4s}
 </style>
 </head>
@@ -352,13 +358,15 @@
     </div>
   </div>
   <div class="pub rv" id="pub-C2" data-area="selected">
-    <div class="th fc" id="fc" aria-label="FCEdit example: Fourier low and high frequency of the source, then the edited result">
-      <img class="fc-src" src="images/fc_src.jpg" alt="">
-      <div class="fc-half fc-lo"><img src="images/fc_low.jpg" alt=""><span class="fc-s">Low freq.<br><b>trusted</b></span></div>
-      <div class="fc-half fc-hi"><img src="images/fc_high.jpg" alt=""><span class="fc-s">High freq.<br><b>suppressed</b></span></div>
-      <img class="fc-out" src="images/fc_out.jpg" alt="">
+    <div class="th fc" id="fc" aria-label="FCEdit example: goat to horse. FlowEdit changes the cat, FCEdit keeps it">
+      <img class="fc-src" src="images/fc_g_src.jpg" alt="">
+      <img class="fc-fe" src="images/fc_g_flowedit.jpg" alt="">
+      <div class="fc-half fc-lo"><img src="images/fc_g_low.jpg" alt=""><span class="fc-s">Low freq.<br><b>trusted</b></span></div>
+      <div class="fc-half fc-hi"><img src="images/fc_g_high.jpg" alt=""><span class="fc-s">High freq.<br><b>suppressed</b></span></div>
+      <img class="fc-out" src="images/fc_g_out.jpg" alt="">
+      <span class="fc-ring"></span><span class="fc-note" id="fcn"></span>
       <span class="ov-lab ov-l fc-mode" id="fcm">Source</span>
-      <span class="ov-lab ov-c fc-p">cat &#8594; dog</span>
+      <span class="ov-lab ov-c fc-p">goat &#8594; horse</span>
     </div>
     <div>
       <h4>[C2] FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing <span class="badge accepted">AAAI 2027</span></h4>
@@ -498,15 +506,19 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forE
 document.querySelectorAll('section').forEach(s=>so.observe(s));
 
 
-/* FCEdit thumbnail js: source, Fourier low / high frequency of the source (low trusted, high suppressed), then the edited result */
-(()=>{const el=document.getElementById('fc');if(!el)return;const m=document.getElementById('fcm');
+/* FCEdit thumbnail js: source, FlowEdit changes the cat, Fourier low / high frequency (low trusted, high suppressed), FCEdit keeps the cat */
+(()=>{const el=document.getElementById('fc');if(!el)return;const m=document.getElementById('fcm'),n=document.getElementById('fcn');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.classList.add('wipe');m.textContent='FCEdit';return}
-  function run(){el.className='th fc';m.textContent='Source';
-    setTimeout(()=>{el.classList.add('sp');m.textContent='Fourier: low / high frequency'},900);
-    setTimeout(()=>{el.classList.add('gain');m.textContent='FCEdit: Wiener gain per frequency'},2400);
-    setTimeout(()=>{el.classList.add('wipe');m.textContent='FCEdit'},5000);
-    setTimeout(()=>el.classList.add('swap'),8400);
-    setTimeout(run,8900)}
+  const S=(t,f)=>setTimeout(f,t);
+  function run(){el.className='th fc';m.textContent='Source';n.textContent='';
+    S(900,()=>{el.classList.add('fe');m.textContent='FlowEdit'});
+    S(1500,()=>{el.classList.add('ring');n.textContent='cat changed'});
+    S(3300,()=>{el.classList.remove('ring','fe');el.classList.add('sp');m.textContent='FCEdit: Fourier low / high frequency'});
+    S(4300,()=>{el.classList.add('gain')});
+    S(6200,()=>{el.classList.add('wipe');m.textContent='FCEdit'});
+    S(7700,()=>{el.classList.add('ring','ok');n.textContent='cat kept'});
+    S(10400,()=>el.classList.add('swap'));
+    S(10900,run)}
   run();
 })();
 </script>
