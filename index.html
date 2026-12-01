@@ -278,6 +278,9 @@
   .th.fc.gain .fc-lo .fc-s b{color:#7ee0a8}.th.fc.gain .fc-hi .fc-s b{color:#ff9a9a}
   .th.fc.wipe .fc-half{opacity:0;transition:opacity .3s 1.3s}
   .th.fc .fc-mode{font-size:9.5px}
+  .th.fc img.fc-d,.th.fc img.fc-dw{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s;image-rendering:auto}
+  .th.fc.d1 img.fc-d{opacity:.78}.th.fc.d2 img.fc-dw{opacity:.78}.th.fc.d2 img.fc-d{opacity:0}
+  .th.fc.wipe img.fc-dw{opacity:0;transition:opacity .3s 1.3s}
   .th.fc img.fc-fe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
   .th.fc.fe img.fc-fe{opacity:1}
   .fc-ring{position:absolute;left:52%;top:20%;width:40%;height:64%;border:2px dashed #ff4d4d;border-radius:50%;opacity:0;transition:opacity .35s,border-color .3s;pointer-events:none}
@@ -358,15 +361,14 @@
     </div>
   </div>
   <div class="pub rv" id="pub-C2" data-area="selected">
-    <div class="th fc" id="fc" aria-label="FCEdit example: goat to horse. FlowEdit changes the cat, FCEdit keeps it">
-      <img class="fc-src" src="images/fc_g_src.jpg" alt="">
-      <img class="fc-fe" src="images/fc_g_flowedit.jpg" alt="">
-      <div class="fc-half fc-lo"><img src="images/fc_g_low.jpg" alt=""><span class="fc-s">Low freq.<br><b>trusted</b></span></div>
-      <div class="fc-half fc-hi"><img src="images/fc_g_high.jpg" alt=""><span class="fc-s">High freq.<br><b>suppressed</b></span></div>
-      <img class="fc-out" src="images/fc_g_out.jpg" alt="">
-      <span class="fc-ring"></span><span class="fc-note" id="fcn"></span>
+    <div class="th fc" id="fc" aria-label="FCEdit example from Figure 2: the endpoint discrepancy before and after the frequency-calibrated Wiener filter, then cat to dog">
+      <img class="fc-src" src="images/fc_src.jpg" alt="">
+      <img class="fc-d" src="images/fc_delta.png" alt="">
+      <img class="fc-dw" src="images/fc_deltaw.png" alt="">
+      <img class="fc-out" src="images/fc_out.jpg" alt="">
+      <span class="fc-note" id="fcn"></span>
       <span class="ov-lab ov-l fc-mode" id="fcm">Source</span>
-      <span class="ov-lab ov-c fc-p">goat &#8594; horse</span>
+      <span class="ov-lab ov-c fc-p">cat &#8594; dog</span>
     </div>
     <div>
       <h4>[C2] FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing <span class="badge accepted">AAAI 2027</span></h4>
@@ -506,19 +508,16 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forE
 document.querySelectorAll('section').forEach(s=>so.observe(s));
 
 
-/* FCEdit thumbnail js: source, FlowEdit changes the cat, Fourier low / high frequency (low trusted, high suppressed), FCEdit keeps the cat */
+/* FCEdit thumbnail js (Figure 2 case): endpoint discrepancy, Wiener-filtered discrepancy with high frequencies suppressed, then the edited result */
 (()=>{const el=document.getElementById('fc');if(!el)return;const m=document.getElementById('fcm'),n=document.getElementById('fcn');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.classList.add('wipe');m.textContent='FCEdit';return}
   const S=(t,f)=>setTimeout(f,t);
   function run(){el.className='th fc';m.textContent='Source';n.textContent='';
-    S(900,()=>{el.classList.add('fe');m.textContent='FlowEdit'});
-    S(1500,()=>{el.classList.add('ring');n.textContent='cat changed'});
-    S(3300,()=>{el.classList.remove('ring','fe');el.classList.add('sp');m.textContent='FCEdit: Fourier low / high frequency'});
-    S(4300,()=>{el.classList.add('gain')});
-    S(6200,()=>{el.classList.add('wipe');m.textContent='FCEdit'});
-    S(7700,()=>{el.classList.add('ring','ok');n.textContent='cat kept'});
-    S(10400,()=>el.classList.add('swap'));
-    S(10900,run)}
+    S(900,()=>{el.classList.add('d1');m.textContent='Endpoint discrepancy δt'});
+    S(2900,()=>{el.classList.remove('d1');el.classList.add('d2','ring','ok');m.textContent='Wiener-filtered δt';n.textContent='high frequency suppressed'});
+    S(5200,()=>{el.classList.remove('ring');el.classList.add('wipe');m.textContent='FCEdit'});
+    S(8600,()=>el.classList.add('swap'));
+    S(9100,run)}
   run();
 })();
 </script>
