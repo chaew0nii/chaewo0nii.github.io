@@ -264,7 +264,7 @@
   #topics[hidden],.legend[hidden]{display:none!important}
   .th.fc img.fc-src,.th.fc img.fc-out{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .th.fc .fc-out{clip-path:inset(0 100% 0 0)}
-  .th.fc.wipe .fc-out{clip-path:inset(0 0 0 0);transition:clip-path 1.4s cubic-bezier(.6,0,.3,1)}
+  .th.fc.wipe .fc-out{clip-path:inset(0 0 0 0);transition:clip-path 2s cubic-bezier(.6,0,.3,1)}
   .th.fc .fc-p{top:auto;bottom:6px}
   .th.fc .fc-half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;opacity:0;transition:opacity .5s}
   .th.fc .fc-lo{left:0;border-right:1.5px solid #fff}.th.fc .fc-hi{right:0}
@@ -277,7 +277,8 @@
   .th.fc.gain .fc-s{opacity:1}
   .th.fc.gain .fc-lo .fc-s b{color:#7ee0a8}.th.fc.gain .fc-hi .fc-s b{color:#ff9a9a}
   .th.fc.wipe .fc-half{opacity:0;transition:opacity .3s 1.3s}
-  .th.fc .fc-mode{font-size:9.5px}
+  .th.fc .fc-mode{font-size:9.5px;display:inline-flex;align-items:center;opacity:0;transition:opacity .35s}
+  .th.fc.wipe .fc-mode{opacity:1}.th.fc.done .fc-mode{opacity:0}
   .th.fc img.fc-d,.th.fc img.fc-dw{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s;image-rendering:auto}
   .th.fc.d1 img.fc-d{opacity:.78}.th.fc.d2 img.fc-dw{opacity:.78}.th.fc.d2 img.fc-d{opacity:0}
   .th.fc.wipe img.fc-dw{opacity:0;transition:opacity .3s 1.3s}
@@ -361,13 +362,10 @@
     </div>
   </div>
   <div class="pub rv" id="pub-C2" data-area="selected">
-    <div class="th fc" id="fc" aria-label="FCEdit example from Figure 2: the endpoint discrepancy before and after the frequency-calibrated Wiener filter, then cat to dog">
+    <div class="th fc" id="fc" aria-label="FCEdit example from Figure 2: cat to dog">
       <img class="fc-src" src="images/fc_src.jpg" alt="">
-      <img class="fc-d" src="images/fc_delta.png" alt="">
-      <img class="fc-dw" src="images/fc_deltaw.png" alt="">
       <img class="fc-out" src="images/fc_out.jpg" alt="">
-      <span class="fc-note" id="fcn"></span>
-      <span class="ov-lab ov-l fc-mode" id="fcm">Source</span>
+      <span class="ov-lab ov-l fc-mode" id="fcm"><span>FCEdit · Frequency-calibrated</span><span class="bx-ld"><i></i><i></i><i></i></span></span>
       <span class="ov-lab ov-c fc-p">cat &#8594; dog</span>
     </div>
     <div>
@@ -508,16 +506,15 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forE
 document.querySelectorAll('section').forEach(s=>so.observe(s));
 
 
-/* FCEdit thumbnail js (Figure 2 case): endpoint discrepancy, Wiener-filtered discrepancy with high frequencies suppressed, then the edited result */
-(()=>{const el=document.getElementById('fc');if(!el)return;const m=document.getElementById('fcm'),n=document.getElementById('fcn');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.classList.add('wipe');m.textContent='FCEdit';return}
+/* FCEdit thumbnail js (Figure 2 case): source, then the FCEdit result slides in */
+(()=>{const el=document.getElementById('fc');if(!el)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.classList.add('wipe','done');return}
   const S=(t,f)=>setTimeout(f,t);
-  function run(){el.className='th fc';m.textContent='Source';n.textContent='';
-    S(900,()=>{el.classList.add('d1');m.textContent='Endpoint discrepancy δt'});
-    S(2900,()=>{el.classList.remove('d1');el.classList.add('d2','ring','ok');m.textContent='Wiener-filtered δt';n.textContent='high frequency suppressed'});
-    S(5200,()=>{el.classList.remove('ring');el.classList.add('wipe');m.textContent='FCEdit'});
-    S(8600,()=>el.classList.add('swap'));
-    S(9100,run)}
+  function run(){el.className='th fc';
+    S(1400,()=>el.classList.add('wipe'));
+    S(3400,()=>el.classList.add('done'));
+    S(6400,()=>el.classList.add('swap'));
+    S(6900,run)}
   run();
 })();
 </script>
