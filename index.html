@@ -263,7 +263,17 @@
   @media (max-width:860px){.pub .th.none{display:none}}
   #topics[hidden],.legend[hidden]{display:none!important}
   .pub .th.fct{background:#fff;border:1px solid var(--line)}
-  .th.crt video{width:100%;height:100%;object-fit:cover;display:block}
+
+  .th.crt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .6s}
+  .th.crt .cv1{opacity:0}.th.crt.on .cv1{opacity:1}
+  .th.crt .cl{position:absolute;top:6px;left:6px;padding:1px 7px;border-radius:5px;font-size:10px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);transition:opacity .4s;z-index:2}
+  .th.crt .cl1{opacity:0;background:#6b8f5e}.th.crt.on .cl1{opacity:1}.th.crt.on .cl0{opacity:0}
+  .th.crt .cp{position:absolute;left:6px;right:6px;bottom:6px;display:flex;flex-wrap:wrap;gap:3px;z-index:2}
+  .th.crt .ca{font-size:9.5px;font-weight:600;padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.92);color:#222}
+  .th.crt .ca::before{content:"✓ ";color:#2e8b57}
+  .th.crt .ca.miss::before{content:"✕ ";color:#d33a3a}.th.crt .ca.miss{color:#d33a3a}
+  .th.crt.on .ca.miss{color:#222}.th.crt.on .ca.miss::before{content:"✓ ";color:#2e8b57}
+
   .pub .th.fct img{object-fit:contain!important;padding:2px}
 </style>
 </head>
@@ -351,8 +361,11 @@
   </div>
   <h3 class="sub rv">Preprints</h3>
   <div class="pub rv" id="pub-P1" data-area="selected">
-    <div class="th crt" aria-label="CoRAct result video">
-      <video src="coract/assets/clip/i2v_02_coract.mp4" muted loop autoplay playsinline preload="metadata"></video>
+    <div class="th crt" id="crt" aria-label="Same prompt, an existing method and CoRAct">
+      <video class="cv0" src="coract/assets/clip/i2v_02_switchcraft.mp4" muted loop autoplay playsinline preload="metadata"></video>
+      <video class="cv1" src="coract/assets/clip/i2v_02_coract.mp4" muted loop autoplay playsinline preload="metadata"></video>
+      <span class="cl cl0">SwitchCraft</span><span class="cl cl1">CoRAct</span>
+      <div class="cp"><span class="ca">talking</span><span class="ca">high five</span><span class="ca miss">lifting sheet music</span></div>
     </div>
     <div>
       <h4><a href="coract/index.html" style="color:inherit">[P1] Timing Is Not Enough: Mitigating Concurrent Action Omission in Video Generation</a> <span class="badge preprint">Preprint</span></h4>
@@ -494,5 +507,7 @@ document.querySelectorAll('section').forEach(s=>so.observe(s));
 
 
 </script>
+<script>(()=>{const t=document.getElementById('crt');if(!t)return;const v=[...t.querySelectorAll('video')];
+setInterval(()=>{t.classList.toggle('on');if(Math.abs(v[0].currentTime-v[1].currentTime)>.15)v[1].currentTime=v[0].currentTime},3200);})();</script>
 </body>
 </html>
