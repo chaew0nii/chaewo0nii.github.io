@@ -357,13 +357,8 @@
   </div>
   <h3 class="sub rv">Preprints</h3>
   <div class="pub rv" id="pub-P1" data-area="selected">
-    <div class="th crt" id="crt" aria-label="CoRAct result with its concurrent actions over time">
-      <video src="coract/assets/clip/i2v_02_coract.mp4" muted loop autoplay playsinline preload="metadata"></video>
-      <div class="cp">
-        <span class="ca s1" data-s="0" data-e="5">talking</span><span class="ca s1" data-s="0" data-e="5">lifting sheet music</span><span class="ca s1" data-s="2" data-e="4">high five</span>
-        <span class="ca s2" data-s="0" data-e="3">removing glasses</span><span class="ca s2" data-s="2" data-e="4">returning high five</span>
-      </div>
-      <i class="cbar"><b></b></i>
+    <div class="th fct" aria-label="CoRAct teaser, Figure 1 of the paper">
+      <img src="images/coract_teaser.jpg" alt="CoRAct teaser figure">
     </div>
     <div>
       <h4><a href="coract/index.html" style="color:inherit">[P1] Timing Is Not Enough: Mitigating Concurrent Action Omission in Video Generation</a> <span class="badge preprint">Preprint</span></h4>
@@ -505,7 +500,6 @@ document.querySelectorAll('section').forEach(s=>so.observe(s));
 
 
 </script>
-<script>(()=>{const t=document.getElementById('crt');if(!t)return;const v=t.querySelector('video'),cs=[...t.querySelectorAll('.ca')],bar=t.querySelector('.cbar b');
-const f=()=>{const d=v.duration||5,x=v.currentTime/d*5;cs.forEach(c=>c.classList.toggle('on',x>=+c.dataset.s&&x<=+c.dataset.e));bar.style.width=(v.currentTime/d*100)+'%';requestAnimationFrame(f)};requestAnimationFrame(f);})();</script>
+
 </body>
 </html>
